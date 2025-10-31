@@ -1,0 +1,31 @@
+# RAG Starter
+
+This uses **HuggingFace embeddings** (`sentence-transformers/all-MiniLM-L6-v2`) and **FAISS**.
+PDFs are parsed with **PyMuPDF**.
+
+## 0) Setup
+```bash
+python3.10 -m venv .venv && source .venv/bin/activate
+pip install -U pip setuptools wheel
+pip install -r requirements.txt
+```
+
+## 1) Build an index from PDFs
+Put PDFs under `./data/papers/`, then run:
+```bash
+python rag_build.py   --pdf-dir ./data/papers   --index-dir ./indexes/faiss_papers   --chunk-size 1200   --chunk-overlap 150   --embed-model sentence-transformers/all-MiniLM-L6-v2
+```
+
+## 2) Query the index
+```bash
+python rag_query.py   --index-dir ./indexes/faiss_papers   --query "synthesiz* prepared grown precursors reagents amounts"   --k 6
+```
+
+## 3) Use with Palimpzest
+Install PZ and create a kernel:
+```bash
+pip install palimpzest
+python -m ipykernel install --user --name pz-rag
+```
+
+To be continued...
