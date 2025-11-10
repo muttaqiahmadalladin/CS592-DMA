@@ -5,7 +5,7 @@ PDFs are parsed with **PyMuPDF**.
 
 ## 0) Setup
 ```bash
-python3.10 -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate
 pip install -U pip setuptools wheel
 pip install -r requirements.txt
 ```
