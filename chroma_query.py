@@ -13,7 +13,7 @@ def main():
     ap.add_argument("--k", type=int, default=6)
     args = ap.parse_args()
 
-    col = get_chroma_collection(args.chroma_dir, args.collection_name)
+    _, col = get_chroma_collection(args.chroma_dir, args.collection_name)
     meta = read_index_meta(args.chroma_dir)
     model = meta.get("embed_model", DEFAULT_HF_EMBED)
     embedder = SentenceTransformer(model)

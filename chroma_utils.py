@@ -88,15 +88,21 @@ def build_chroma_collection(chunks, embedder, normalize: bool, chroma_dir: Path,
 
     for i, d in enumerate(chunks):
         text = (d.page_content or "").strip()
-
         if not text:
             continue
 
-        source = d.metadata.get("source", "")
+        src = d.metadata.get("source", "")
         page = d.metadata.get("page", None)
-        cid = f"{source}:{page}:{i}"
-        ids.append(cid); docs.append(text)
-        metas.append({"source": source, "page": page, "chunk_id": i})
+        cid = f"{src}:{page}:{i}"
+
+        ids.append(cid)
+        docs.append(text)
+        metas.append({
+            "source": src,
+            "source_basename": Path(src).name,
+            "page": page,
+            "chunk_id": i
+        })
         vec = embedder.encode([text], normalize_embeddings=normalize)[0].astype("float32")
         embs.append(vec.tolist())
 
@@ -118,7 +124,7 @@ def read_index_meta(chroma_dir: Path) -> dict:
 def get_chroma_collection(chroma_dir: Path, collection_name: str):
     client, collection = ensure_collection(chroma_dir, collection_name)
 
-    return collection
+    return client, collection
 
 
 def documents_to_context(docs: Iterable, max_chars: int = 6000) -> str:
