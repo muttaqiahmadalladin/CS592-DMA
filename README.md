@@ -13,12 +13,12 @@ pip install -r requirements.txt
 ## 1) Build an index from PDFs
 Put PDFs under `./data/papers/`, then run:
 ```bash
-python rag_build.py   --pdf-dir ./data/papers   --index-dir ./indexes/faiss_papers   --chunk-size 1200   --chunk-overlap 150   --embed-model sentence-transformers/all-MiniLM-L6-v2
+python chroma_build.py --pdf-dir ./data/papers --chroma-dir ./indexes/chroma_papers --collection-name papers --embed-model sentence-transformers/all-MiniLM-L6-v2
 ```
 
 ## 2) Query the index
 ```bash
-python rag_query.py   --index-dir ./indexes/faiss_papers   --query "synthesiz* prepared grown precursors reagents amounts"   --k 6
+python chroma_query.py --chroma-dir ./indexes/chroma_papers --collection-name papers --query "synthesiz* prepared grown precursors reagents amounts" --k 6
 ```
 
 ## 3) Use with Palimpzest
