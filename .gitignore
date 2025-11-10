@@ -1,1 +1,7 @@
 cs592/
+cs592_py310/
+cs592_py312/
+data/
+__pycache__
+
+.env

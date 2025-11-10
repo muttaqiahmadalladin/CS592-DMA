@@ -7,6 +7,7 @@ import openai  # install with: pip install openai
 import palimpzest as pz
 import json
 from pathlib import Path
+from dotenv import load_dotenv
 
 
 from chroma_utils import get_chroma_collection

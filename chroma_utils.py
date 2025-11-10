@@ -61,6 +61,11 @@ def ensure_collection(chroma_dir: Path, collection_name: str):
     chroma_dir.mkdir(parents=True, exist_ok=True)
     client = PersistentClient(path=str(chroma_dir))
 
+    # collection = client.get_or_create_collection(
+    # name=collection_name,
+    # embedding_function=SentenceTransformer(DEFAULT_HF_EMBED)
+    # )
+
     try:
         collection = client.get_collection(name=collection_name)
     except Exception:
@@ -118,7 +123,7 @@ def read_index_meta(chroma_dir: Path) -> dict:
 def get_chroma_collection(chroma_dir: Path, collection_name: str):
     client, collection = ensure_collection(chroma_dir, collection_name)
 
-    return collection
+    return client, collection
 
 
 def documents_to_context(docs: Iterable, max_chars: int = 6000) -> str:
