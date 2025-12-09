@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 import argparse
 from pathlib import Path
 from chroma_utils import (
@@ -8,7 +9,6 @@ from chroma_utils import (
     build_chroma_collection,
     DEFAULT_HF_EMBED,
 )
-
 
 def main():
     ap = argparse.ArgumentParser()
@@ -42,7 +42,6 @@ def main():
     meta = {"embed_model": cfg.embed_model, "collection_name": cfg.collection_name}
     build_chroma_collection(chunks, embedder, normalize, cfg.chroma_dir, cfg.collection_name, meta)
     print("Done.")
-
 
 if __name__ == "__main__":
     main()

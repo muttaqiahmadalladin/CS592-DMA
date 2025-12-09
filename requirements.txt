@@ -8,3 +8,4 @@ sentence-transformers>=2.2.2
 typing_extensions>=4.10.0
 openai>=1.0.0
 langchain-community==0.4.1
+pymupdf
