@@ -8,6 +8,8 @@ import palimpzest as pz
 import json
 from pathlib import Path
 from dotenv import load_dotenv
+import requests
+
 
 
 from chroma_utils import get_chroma_collection
@@ -22,20 +24,48 @@ client, collection = get_chroma_collection(Path("./indexes/chroma_papers"), "pap
 # --------------------------------------
 # 3. Configure Cerebras API client
 # --------------------------------------
-print("configure cerebras")
-openai.api_key = os.environ["CEREBRAS_API_KEY"]
-openai.api_base = "https://api.cerebras.ai/v1"
+# print("configure cerebras")
+# openai.api_key = os.environ["CEREBRAS_API_KEY"]
+# openai.api_base = "https://api.cerebras.ai/v1"
 
-def call_cerebras_llm(prompt: str, model: str = "cerebras-llama3.1-8b", \
-                      temperature: float = 0.3, max_tokens: int = 512) -> str:
-    resp = openai.ChatCompletion.create(
-        model=model,
-        messages=[{"role": "system", "content": "You are a materials science extraction assistant."},
-                  {"role": "user",   "content": prompt}],
-        temperature=temperature,
-        max_tokens=max_tokens
-    )
-    return resp["choices"][0]["message"]["content"]
+# def call_cerebras_llm(prompt: str, model: str = "cerebras-llama3.1-8b", \
+#                       temperature: float = 0.3, max_tokens: int = 512) -> str:
+#     resp = openai.ChatCompletion.create(
+#         model=model,
+#         messages=[{"role": "system", "content": "You are a materials science extraction assistant."},
+#                   {"role": "user",   "content": prompt}],
+#         temperature=temperature,
+#         max_tokens=max_tokens
+#     )
+#     return resp["choices"][0]["message"]["content"]
+
+def call_purdue_llm(prompt):
+  url = "https://genai.rcac.purdue.edu/api/chat/completions"
+  headers = {
+      "Authorization": f"Bearer {jwt_token_or_api_key}",
+      "Content-Type": "application/json"
+  }
+  body = {
+      "model": "llama3.1:latest",
+      "messages": [
+      {
+          "role": "user",
+          "content": prompt
+      }
+      ],
+      "stream": False
+  }
+  try:
+    response = requests.post(url, headers=headers, json=body)
+    response.raise_for_status() # Raise error for 400/500 codes
+    
+    # Parse the standard OpenAI-compatible JSON response
+    data = response.json()
+    return data['choices'][0]['message']['content']
+        
+  except Exception as e:
+    print(f"LLM Call Failed: {e}")
+    return "{}" # Return empty JSON string on failure
 
 # --------------------------------------
 # 4. Palimpzest dataset & retrieval logic
@@ -132,7 +162,7 @@ Return JSON with keys:
 - Precursors: list of raw materials/reagents
 - Literature_Metadata: {{ "DOI": string|null, "Title": string|null, "Authors": list[string]|null, "Journal": string|null, "Year": string|null }}
 """
-    result = call_cerebras_llm(prompt)
+    result = call_purdue_llm(prompt)
     return {"paper_id": paper_id, "level1_json": result}
 
 extracted = query_ds.apply(
