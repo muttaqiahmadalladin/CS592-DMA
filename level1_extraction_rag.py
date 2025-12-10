@@ -23,7 +23,7 @@ def call_purdue_llm(prompt: str) -> str:
     url = "https://genai.rcac.purdue.edu/api/chat/completions"
     headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
     body = {
-        "model": "llama3.1:latest",
+        "model": "llama4:latest",
         "messages": [{"role": "user", "content": prompt}],
         "stream": False, 
         "temperature": 0.1 

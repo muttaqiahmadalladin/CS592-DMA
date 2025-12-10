@@ -159,7 +159,7 @@ def build_context_for_source(collection,
 # -----------------------------
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--chroma-dir", type=Path, required=True)
+    ap.add_argument("--chroma-dir", type=Path, default=Path("./indexes/chroma_papers"))
     ap.add_argument("--collection-name", type=str, default="papers")
     ap.add_argument("--out-jsonl", type=Path, default=Path("./outputs/level1_outputs.jsonl"))
     ap.add_argument("--out-csv", type=Path, default=Path("./outputs/level1_outputs.csv"))
