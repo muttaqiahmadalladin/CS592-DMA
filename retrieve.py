@@ -1,0 +1,644 @@
+#!/usr/bin/env python
+"""
+retrieve.py
+
+Usage:
+  python retrieve.py --pdf "some_paper.pdf" --q "your question" --k 6
+
+What it does:
+- Loads a manifest CSV from a path defined in this file (MANIFEST_CSV).
+- Finds the row matching --pdf (exact match on paper_name).
+- For EACH available section in that paper, retrieves top-k chunks from Chroma.
+- Prints them (chunk_id, distance, short preview).
+
+Assumes:
+- You already indexed papers into persistent Chroma at CHROMA_PERSIST_DIR.
+- OPENAI_API_KEY is exported in your environment.
+"""
+
+import os
+import csv
+import argparse
+from typing import Dict, List, Optional
+
+import chromadb
+from chromadb.utils import embedding_functions
+
+
+# =========================
+# EDIT THESE TWO PATHS
+# =========================
+MANIFEST_CSV = "./papers_manifest.csv"  # <--- put your manifest here
+CHROMA_PERSIST_DIR = "./chroma_papers"  # <--- same as your indexer
+CHROMA_COLLECTION_NAME = "papers_rag"  # <--- same as your indexer
+
+
+# =========================
+# OpenAI embedding config
+# =========================
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
+if not OPENAI_API_KEY:
+    raise RuntimeError("OPENAI_API_KEY is not set. Run: export OPENAI_API_KEY='...'")
+
+EMBED_MODEL = os.getenv("OPENAI_EMBED_MODEL", "text-embedding-3-small")
+
+
+# =========================
+# Chroma helpers
+# =========================
+def chroma_client() -> chromadb.PersistentClient:
+    os.makedirs(CHROMA_PERSIST_DIR, exist_ok=True)
+    return chromadb.PersistentClient(path=CHROMA_PERSIST_DIR)
+
+
+def chroma_collection(client: chromadb.PersistentClient):
+    ef = embedding_functions.OpenAIEmbeddingFunction(
+        api_key=OPENAI_API_KEY, model_name=EMBED_MODEL
+    )
+    return client.get_or_create_collection(
+        name=CHROMA_COLLECTION_NAME,
+        embedding_function=ef,
+        metadata={"hnsw:space": "cosine"},
+    )
+
+
+def build_where(
+    paper_id: Optional[str] = None, section: Optional[str] = None
+) -> Optional[dict]:
+    """
+    Your Chroma version expects a single top-level operator in 'where'.
+    We use {'$and': [...]} when filtering on more than one field.
+    """
+    clauses = []
+    if paper_id:
+        clauses.append({"paper_id": paper_id})
+    if section:
+        clauses.append({"section": section})
+
+    if not clauses:
+        return None
+    if len(clauses) == 1:
+        return clauses[0]
+    return {"$and": clauses}
+
+
+# =========================
+# Manifest helpers
+# =========================
+def load_manifest_rows() -> List[Dict]:
+    if not os.path.exists(MANIFEST_CSV):
+        raise FileNotFoundError(f"Manifest not found: {MANIFEST_CSV}")
+    with open(MANIFEST_CSV, "r", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def find_manifest_row(pdf_name: str, rows: List[Dict]) -> Dict:
+    """
+    Exact match on paper_name. Keep it strict to avoid wrong-paper retrieval.
+    """
+    pdf_name = pdf_name.strip()
+    for r in rows:
+        if (r.get("paper_name") or "").strip() == pdf_name:
+            return r
+    raise ValueError(f"PDF name not found in manifest: {pdf_name}")
+
+
+def parse_sections(sections_available: str) -> List[str]:
+    parts = [p.strip() for p in (sections_available or "").split("|") if p.strip()]
+    # canonical ordering if present
+    order = ["abstract", "introduction", "methods", "results", "discussion"]
+    ordered = [s for s in order if s in parts]
+    extras = [s for s in parts if s not in ordered]
+    return ordered + extras
+
+
+# =========================
+# Retrieval core
+# =========================
+def retrieve_topk_per_section(
+    pdf_name: str, question: str, top_k: int = 6
+) -> Dict[str, List[Dict]]:
+    rows = load_manifest_rows()
+    row = find_manifest_row(pdf_name, rows)
+
+    paper_id = (row.get("paper_id") or "").strip()
+    if not paper_id:
+        raise ValueError(f"paper_id missing in manifest for: {pdf_name}")
+
+    sections = parse_sections(row.get("sections_available", ""))
+
+    client = chroma_client()
+    col = chroma_collection(client)
+
+    results: Dict[str, List[Dict]] = {}
+
+    for sec in sections:
+        where = build_where(paper_id=paper_id, section=sec)
+        res = col.query(query_texts=[question], n_results=top_k, where=where)
+
+        docs = res.get("documents", [[]])[0]
+        metas = res.get("metadatas", [[]])[0]
+        dists = res.get("distances", [[]])[0]
+        ids = res.get("ids", [[]])[0]
+
+        hits = []
+        for _id, doc, meta, dist in zip(ids, docs, metas, dists):
+            hits.append({"id": _id, "distance": dist, "text": doc, "metadata": meta})
+
+        results[sec] = hits
+
+    return results
+
+
+from openai import OpenAI
+import os
+
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
+CHAT_MODEL = os.getenv("OPENAI_CHAT_MODEL", "gpt-4.1-mini")
+
+
+def section_wise_extract_with_llm(
+    query: str,
+    results_by_section: dict,
+    per_section_max_chars: int = 12000,
+    model: str = CHAT_MODEL,
+) -> dict:
+    """
+    Takes:
+      - query: user question
+      - results_by_section: output of retrieve_topk_per_section(...)
+        { section_name: [ {id, distance, text, metadata}, ... ], ... }
+
+    Returns:
+      dict with per-section LLM outputs + a merged summary.
+      {
+        "per_section": { "abstract": "...", "results": "...", ... },
+        "merged": "..."
+      }
+
+    Behavior:
+      - LLM processes each section independently
+      - Each per-section response must cite chunk_ids like [paper:section:i]
+      - If section doesn't contain answer: "Not found in provided evidence."
+    """
+
+    if not OPENAI_API_KEY:
+        raise RuntimeError(
+            "OPENAI_API_KEY is not set. Export it before calling this function."
+        )
+
+    client = OpenAI(api_key=OPENAI_API_KEY)
+
+    per_section_outputs = {}
+
+    # 1) Per-section extraction
+    for section, hits in results_by_section.items():
+        if not hits:
+            per_section_outputs[section] = "Not found in provided evidence."
+            continue
+
+        # Build evidence text (cap size)
+        evidence_parts = []
+        used = 0
+        for h in hits:
+            cid = h["id"]
+            txt = (h["text"] or "").strip()
+            block = f"\n[CHUNK {cid}]\n{txt}\n"
+            if used + len(block) > per_section_max_chars:
+                break
+            evidence_parts.append(block)
+            used += len(block)
+
+        evidence = "\n".join(evidence_parts).strip()
+
+        system = (
+            "You are a precise information extraction assistant for peer-reviewed chemistry papers.\n"
+            "You will be given ONE paper section worth of retrieved chunks.\n"
+            "Rules:\n"
+            "1) Use ONLY the provided chunks as evidence.\n"
+            "2) If the answer is not in this section's chunks, output exactly: Not found in provided evidence.\n"
+            "3) When you state any fact, cite the chunk id in brackets like [paper:section:i].\n"
+            "4) Prefer exhaustive extraction if the question asks for 'all' items.\n"
+            "5) Preserve units, conditions, and chemical names exactly as written.\n"
+        )
+
+        user = (
+            f"SECTION: {section}\n"
+            f"QUESTION: {query}\n\n"
+            f"EVIDENCE CHUNKS:\n{evidence}\n\n"
+            "Task: Answer the QUESTION using only these chunks."
+        )
+
+        resp = client.chat.completions.create(
+            model=model,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            temperature=0.0,
+        )
+        per_section_outputs[section] = resp.choices[0].message.content.strip()
+
+    # 2) Merge across sections (optional but usually helpful)
+    #    This step consolidates + de-duplicates + resolves conflicts.
+    merge_system = (
+        "You are consolidating section-wise extracted answers from a chemistry paper.\n"
+        "Rules:\n"
+        "1) Merge into ONE final answer.\n"
+        "2) De-duplicate items.\n"
+        "3) If multiple sections disagree, keep both and note the conflict.\n"
+        "4) Keep citations from the section-wise answers.\n"
+        "5) If everything is 'Not found', output: Not found in provided evidence.\n"
+    )
+
+    merge_user = (
+        f"QUESTION: {query}\n\n"
+        "SECTION-WISE ANSWERS:\n"
+        + "\n\n".join([f"[{sec}]\n{txt}" for sec, txt in per_section_outputs.items()])
+        + "\n\nNow produce the final merged answer."
+    )
+
+    merge_resp = client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": merge_system},
+            {"role": "user", "content": merge_user},
+        ],
+        temperature=0.0,
+    )
+
+    merged = merge_resp.choices[0].message.content.strip()
+
+    return {"per_section": per_section_outputs, "merged": merged}
+
+
+# results = retrieve_topk_per_section(
+#     "sciadv.adx3927.pdf", "what are all the chemicals used in this study?", top_k=6
+# )
+# for sec, hits in results.items():
+#     print(f"### SECTION: {sec} (hits={len(hits)})")
+#     if not hits:
+#         print("  (no hits)\n")
+#         continue
+
+#     for h in hits:
+#         cid = h["id"]
+#         dist = h["distance"]
+#         preview = (h["text"] or "")[:450].replace("\n", " ")
+#         print(f"- {cid} | dist={dist:.4f}")
+#         print(f"  {preview}")
+#     print()
+
+results = retrieve_topk_per_section(
+    "sciadv.adx3927.pdf", "what are all the chemicals used in this study?", top_k=6
+)
+
+out = section_wise_extract_with_llm(
+    query="what are all the chemicals used in this study?", results_by_section=results
+)
+
+print("\n=== PER SECTION ===")
+for sec, ans in out["per_section"].items():
+    print(f"\n--- {sec} ---\n{ans}")
+
+print("\n=== MERGED FINAL ===\n")
+print(out["merged"])
+
+
+# =========================
+# CLI
+# =========================
+# def main():
+#     ap = argparse.ArgumentParser()
+#     ap.add_argument(
+#         "--pdf", required=True, help="Exact PDF filename as in manifest (paper_name)"
+#     )
+#     ap.add_argument("--q", required=True, help="Question")
+#     ap.add_argument("--k", type=int, default=6, help="Top-k per section")
+#     ap.add_argument(
+#         "--preview", type=int, default=450, help="Preview characters per chunk"
+#     )
+#     args = ap.parse_args()
+
+#     results = retrieve_topk_per_section(args.pdf, args.q, top_k=args.k)
+
+#     print("\n====================================================")
+#     print(f"MANIFEST: {MANIFEST_CSV}")
+#     print(f"PDF     : {args.pdf}")
+#     print(f"Q       : {args.q}")
+#     print("====================================================\n")
+
+#     for sec, hits in results.items():
+#         print(f"### SECTION: {sec} (hits={len(hits)})")
+#         if not hits:
+#             print("  (no hits)\n")
+#             continue
+
+#         for h in hits:
+#             cid = h["id"]
+#             dist = h["distance"]
+#             preview = (h["text"] or "")[: args.preview].replace("\n", " ")
+#             print(f"- {cid} | dist={dist:.4f}")
+#             print(f"  {preview}")
+#         print()
+
+
+# if __name__ == "__main__":
+#     main()
+"""
+Agentic retry loop for your section-wise RAG.
+
+You already have:
+- retrieve_topk_per_section(pdf_name, question, top_k=6) -> dict[section] = hits[]
+- section_wise_extract_with_llm(query, results_by_section) -> {"per_section":..., "merged":...}
+
+This adds:
+- agentic_answer(...) that:
+  1) retrieves
+  2) extracts section-wise + merges
+  3) asks an LLM judge if answer is acceptable
+  4) if not, judge returns which sections to re-search + what top_k to use (+ optional rewritten query)
+  5) loops until acceptable or max_retries
+
+NOTE: You must have OPENAI_API_KEY set in env.
+"""
+
+import os
+import json
+from typing import Dict, List, Optional, Tuple
+from openai import OpenAI
+
+OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
+CHAT_MODEL = os.getenv("OPENAI_CHAT_MODEL", "gpt-4.1-mini")
+
+if not OPENAI_API_KEY:
+    raise RuntimeError("OPENAI_API_KEY not set. Export it before running.")
+
+_client = OpenAI(api_key=OPENAI_API_KEY)
+
+
+# -----------------------------
+# Helper: keep only selected sections from a full retrieve_topk_per_section() dict
+# -----------------------------
+def filter_sections(
+    results_by_section: Dict[str, List[dict]], sections: Optional[List[str]]
+) -> Dict[str, List[dict]]:
+    """
+    If sections is None or ['all'], return unchanged.
+    Else return dict with only requested sections that exist.
+    """
+    if not sections:
+        return results_by_section
+    if len(sections) == 1 and sections[0].lower() == "all":
+        return results_by_section
+    wanted = set(s.lower() for s in sections)
+    return {
+        sec: hits for sec, hits in results_by_section.items() if sec.lower() in wanted
+    }
+
+
+# -----------------------------
+# LLM Judge: decide accept vs retry + next retrieval parameters
+# -----------------------------
+def judge_answer_and_plan_retry(
+    query: str,
+    merged_answer: str,
+    per_section_answers: Dict[str, str],
+    available_sections: List[str],
+    current_top_k: int,
+    attempt: int,
+    max_top_k: int = 30,
+    model: str = CHAT_MODEL,
+) -> Dict:
+    """
+    Returns a dict:
+    {
+      "acceptable": bool,
+      "reason": str,
+      "next_sections": ["methods","results"] | ["all"],
+      "next_top_k": int,
+      "query_rewrite": str | null
+    }
+
+    The judge is instructed to:
+    - require citations for factual claims
+    - detect when question asks for exhaustive extraction ("all chemicals")
+    - decide which section(s) likely contain missing info
+    - increase top_k if needed
+    - optionally rewrite query to improve retrieval
+    """
+    sys = (
+        "You are a strict QA judge for a retrieval-augmented system over scientific papers.\n"
+        "You will be given: the user question, section-wise extracted answers, and a merged answer.\n"
+        "Your job:\n"
+        "1) Decide if the merged answer is acceptable.\n"
+        "2) If not acceptable, plan the NEXT retrieval attempt by specifying which section(s) to search and what top_k to use.\n"
+        "Rules:\n"
+        "- If the question asks for 'all' items, the answer must be a reasonably comprehensive LIST, not a vague paragraph.\n"
+        "- Any factual claim should have at least one citation like [paper:section:i].\n"
+        "- If the answer is 'Not found in provided evidence.' but it's plausible evidence exists, recommend retry.\n"
+        "- Choose next_sections only from the available sections list you are given, or use ['all'].\n"
+        "- next_top_k must be between 4 and max_top_k.\n"
+        "- If retrying, prefer changing something: broaden sections, increase top_k, or rewrite the query.\n"
+        "Output MUST be valid JSON with keys: acceptable, reason, next_sections, next_top_k, query_rewrite.\n"
+    )
+
+    # Provide section-wise answers compactly
+    sections_blob = "\n\n".join(
+        [f"[{sec}]\n{ans}" for sec, ans in per_section_answers.items()]
+    )
+
+    user = (
+        f"Question: {query}\n\n"
+        f"Attempt: {attempt}\n"
+        f"Current top_k: {current_top_k}\n"
+        f"Available sections: {available_sections}\n"
+        f"max_top_k: {max_top_k}\n\n"
+        f"Section-wise answers:\n{sections_blob}\n\n"
+        f"Merged answer:\n{merged_answer}\n\n"
+        "Return JSON now."
+    )
+
+    resp = _client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": sys},
+            {"role": "user", "content": user},
+        ],
+        temperature=0.0,
+    )
+    raw = resp.choices[0].message.content.strip()
+
+    # Robust JSON parse (handle accidental code fences)
+    raw = raw.strip()
+    if raw.startswith("```"):
+        raw = raw.strip("`")
+        # try to remove leading 'json' label
+        raw = raw.replace("json", "", 1).strip()
+
+    try:
+        plan = json.loads(raw)
+    except Exception:
+        # fallback: if model output isn't valid JSON, force a safe retry plan
+        plan = {
+            "acceptable": False,
+            "reason": "Judge returned invalid JSON; retrying with broader retrieval.",
+            "next_sections": ["all"],
+            "next_top_k": min(max_top_k, max(current_top_k + 6, 12)),
+            "query_rewrite": None,
+        }
+
+    # Validate / clamp
+    plan.setdefault("acceptable", False)
+    plan.setdefault("reason", "")
+    plan.setdefault("next_sections", ["all"])
+    plan.setdefault("next_top_k", min(max_top_k, max(current_top_k + 6, 12)))
+    plan.setdefault("query_rewrite", None)
+
+    # Clamp top_k
+    try:
+        k = int(plan["next_top_k"])
+    except Exception:
+        k = min(max_top_k, max(current_top_k + 6, 12))
+    k = max(4, min(max_top_k, k))
+    plan["next_top_k"] = k
+
+    # Sanitize next_sections
+    secs = plan.get("next_sections", ["all"])
+    if not isinstance(secs, list) or not secs:
+        secs = ["all"]
+    secs_norm = [str(s).lower().strip() for s in secs if str(s).strip()]
+    if secs_norm != ["all"]:
+        avail_norm = set(s.lower() for s in available_sections)
+        secs_norm = [s for s in secs_norm if s in avail_norm]
+        if not secs_norm:
+            secs_norm = ["all"]
+    plan["next_sections"] = secs_norm
+
+    # query rewrite
+    qr = plan.get("query_rewrite", None)
+    if qr is not None:
+        qr = str(qr).strip()
+        if qr == "" or qr.lower() in ("null", "none"):
+            qr = None
+    plan["query_rewrite"] = qr
+
+    return plan
+
+
+# -----------------------------
+# Agentic loop: retrieval -> extraction -> judge -> retry
+# -----------------------------
+def agentic_answer(
+    pdf_name: str,
+    query: str,
+    max_retries: int = 2,
+    initial_top_k: int = 6,
+    max_top_k: int = 30,
+    model: str = CHAT_MODEL,
+):
+    """
+    Returns a dict with:
+    {
+      "final_answer": str,
+      "accepted": bool,
+      "attempts": [
+         {
+           "attempt": int,
+           "top_k": int,
+           "sections": ["all"] or [...]
+           "used_query": str,
+           "merged_answer": str,
+           "per_section": {...},
+           "judge": {...}
+         }, ...
+      ]
+    }
+    """
+    attempts = []
+
+    # We need a list of available sections for the paper.
+    # Easiest: call retrieve_topk_per_section once, then use its keys.
+    # (This assumes your retrieve_topk_per_section uses the manifest internally.)
+    current_top_k = initial_top_k
+    current_query = query
+    current_sections = ["all"]
+
+    for attempt in range(1, max_retries + 2):  # includes first attempt + retries
+        # 1) retrieve section-wise
+        all_sections_results = retrieve_topk_per_section(
+            pdf_name, current_query, top_k=current_top_k
+        )
+        available_sections = list(all_sections_results.keys())
+
+        # optionally filter to judge-specified sections
+        results = filter_sections(all_sections_results, current_sections)
+
+        # 2) extract per-section + merge (your existing function)
+        extracted = section_wise_extract_with_llm(
+            query=current_query,
+            results_by_section=results,
+            per_section_max_chars=12000,
+            model=model,
+        )
+        per_section = extracted["per_section"]
+        merged = extracted["merged"]
+
+        # 3) judge + plan retry
+        judge = judge_answer_and_plan_retry(
+            query=query,  # judge against ORIGINAL user intent
+            merged_answer=merged,
+            per_section_answers=per_section,
+            available_sections=available_sections,
+            current_top_k=current_top_k,
+            attempt=attempt,
+            max_top_k=max_top_k,
+            model=model,
+        )
+
+        attempts.append(
+            {
+                "attempt": attempt,
+                "top_k": current_top_k,
+                "sections": current_sections,
+                "used_query": current_query,
+                "merged_answer": merged,
+                "per_section": per_section,
+                "judge": judge,
+            }
+        )
+
+        if judge.get("acceptable", False):
+            return {"final_answer": merged, "accepted": True, "attempts": attempts}
+
+        # If we're out of retries, stop
+        if attempt >= (max_retries + 1):
+            break
+
+        # 4) apply judge plan for next iteration
+        current_sections = judge.get("next_sections", ["all"])
+        current_top_k = judge.get("next_top_k", min(max_top_k, current_top_k + 6))
+        current_query = judge.get("query_rewrite") or current_query
+
+    # If never accepted:
+    return {
+        "final_answer": attempts[-1]["merged_answer"]
+        if attempts
+        else "Not found in provided evidence.",
+        "accepted": False,
+        "attempts": attempts,
+    }
+
+
+# -----------------------------
+# Example usage
+# -----------------------------
+out = agentic_answer(
+    pdf_name="sciadv.adx3927.pdf",
+    query="what are all the chemicals used in this study?",
+    max_retries=2,
+    initial_top_k=6,
+)
+print("ACCEPTED:", out["accepted"])
+print(out["final_answer"])
+print("Attempts:", len(out["attempts"]))
