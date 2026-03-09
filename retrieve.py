@@ -642,3 +642,300 @@ out = agentic_answer(
 print("ACCEPTED:", out["accepted"])
 print(out["final_answer"])
 print("Attempts:", len(out["attempts"]))
+
+# ============================================================
+# EVAL SCRIPT (ADD THIS TO YOUR EXISTING FILE)
+# Hard-coded paths + uses your existing functions:
+#   - retrieve_topk_per_section(...)
+#   - section_wise_extract_with_llm(...)
+#   - agentic_answer(...)
+#
+# Output: eval_results.csv with 8 columns:
+#   pdf_name,
+#   q1_material_entities_output,
+#   q2_precursors_output,
+#   q3_reagents_output,
+#   q4_metadata_output,
+#   ground_truth_compiled,
+#   recall,
+#   llm_missing_and_comments
+# ============================================================
+
+import csv
+import re
+import json
+from typing import List, Dict
+
+# ---- HARD CODE THESE PATHS ----
+GT_PATH = "./New Microsoft Excel Worksheet.xlsx - Sheet1.csv"  # <-- save your pasted GT table here (tsv or csv)
+EVAL_OUT_CSV = "./eval_results.csv"  # <-- output
+# Uses your existing MANIFEST_CSV constant already set above: "./papers_manifest.csv"
+
+# ---- 4 QUERIES (PROMPTS) ----
+Q1_MATERIAL = (
+    "Extract the MATERIAL ENTITIES (final product / target compound(s) / synthesized materials) "
+    "reported in this paper. Return chemical names/formulas exactly as written."
+)
+
+Q2_PRECURSORS = (
+    "Extract the PRECURSORS (raw materials / metal salts / oxides / powders) that contribute elements "
+    "to the final product. Return chemical names/formulas exactly as written."
+)
+
+Q3_REAGENTS = (
+    "Extract the REAGENTS (solvents, acids/bases, catalysts, ligands, buffers, additives, oxidants/reductants) "
+    "used in the synthesis or experiments. Return chemical names/formulas exactly as written."
+)
+
+Q4_METADATA = (
+    "Extract LITERATURE METADATA / PROVENANCE: DOI, article title, authors, journal name, year of publication, "
+    "and publisher (AAAS / Nature Publication Group / ACS / RSC / Wiley-VCH / Elsevier)."
+)
+
+
+# ------------------------------------------------------------
+# Ground Truth loading + compiling GT chemicals per PDF
+# ------------------------------------------------------------
+def _sniff_delimiter(path: str) -> str:
+    with open(path, "r", encoding="utf-8", errors="ignore") as f:
+        sample = f.read(4096)
+    if "\t" in sample and sample.count("\t") > sample.count(","):
+        return "\t"
+    return ","
+
+
+def load_gt_rows(gt_path: str) -> List[Dict]:
+    delim = _sniff_delimiter(gt_path)
+    with open(gt_path, "r", encoding="utf-8", errors="ignore") as f:
+        return list(csv.DictReader(f, delimiter=delim))
+
+
+def _loose_match(gt_filename: str, pdf_name: str) -> bool:
+    """
+    Loose match: handles cases like
+      GT filename = sciadv.adx3927
+      manifest/pdf_name = sciadv.adx3927.pdf
+    """
+    a = (gt_filename or "").strip()
+    b = (pdf_name or "").strip()
+    if not a or not b:
+        return False
+    return a == b or a in b or b in a or a.replace(".pdf", "") in b.replace(".pdf", "")
+
+
+def _split_tokens(s: str) -> List[str]:
+    """
+    Very light splitter for GT chemicals; we keep it simple.
+    """
+    if not s:
+        return []
+    s = s.strip().strip('"')
+    s = re.sub(r"^\((.*)\)$", r"\1", s)  # remove surrounding parentheses
+    # split on comma/semicolon; keep "·" etc intact
+    parts = re.split(r"\s*[,;]\s*", s)
+    parts = [p.strip().strip('"') for p in parts if p.strip()]
+    return parts
+
+
+def compile_gt_for_pdf(gt_rows: List[Dict], pdf_name: str) -> Dict:
+    """
+    Build a GT chemical set from:
+      - material_entity
+      - precursors
+      - reaction_conditions  (often contains solvents/reagents)
+    Return:
+      { "gt_list": [...], "gt_text": "A;B;C", "matched_rows": [...] }
+    """
+    matched = [r for r in gt_rows if _loose_match(r.get("filename", ""), pdf_name)]
+
+    gt_items: List[str] = []
+    for r in matched:
+        gt_items += _split_tokens(r.get("material_entity", ""))
+        gt_items += _split_tokens(r.get("precursors", ""))
+        gt_items += _split_tokens(r.get("reaction_conditions", ""))
+
+    # de-dup (case-insensitive)
+    seen = set()
+    uniq = []
+    for x in gt_items:
+        k = x.lower()
+        if k not in seen:
+            seen.add(k)
+            uniq.append(x)
+
+    return {"gt_list": uniq, "gt_text": "; ".join(uniq), "matched_rows": matched}
+
+
+# ------------------------------------------------------------
+# LLM recall scorer: only cares about GT items missed
+# ------------------------------------------------------------
+def llm_score_recall_missing(
+    pdf_name: str,
+    gt_list: List[str],
+    q1_out: str,
+    q2_out: str,
+    q3_out: str,
+    model: str = CHAT_MODEL,
+) -> Dict:
+    """
+    Returns dict:
+      { "recall": float, "missing": [..], "comment": str }
+    Extra detections do NOT hurt.
+    """
+    system = (
+        "You are evaluating an extraction system for chemistry papers.\n"
+        "We ONLY care about RECALL: which GT items were found.\n"
+        "Extra predicted chemicals do NOT hurt.\n"
+        "Treat common formatting variants as the same (Li₂CO₃ == Li2CO3, hydrate dot variants, etc.).\n"
+        "Output MUST be valid JSON with keys: recall, missing, comment.\n"
+        "recall is between 0 and 1.\n"
+    )
+    user = (
+        f"PDF: {pdf_name}\n\n"
+        f"GROUND TRUTH ITEMS (list):\n{gt_list}\n\n"
+        "SYSTEM OUTPUTS:\n"
+        f"[Q1 MATERIAL ENTITIES OUTPUT]\n{q1_out}\n\n"
+        f"[Q2 PRECURSORS OUTPUT]\n{q2_out}\n\n"
+        f"[Q3 REAGENTS OUTPUT]\n{q3_out}\n\n"
+        "Task:\n"
+        "1) Determine which GT items are present in the outputs (Q1-Q3).\n"
+        "2) Compute recall = matched/total.\n"
+        "3) Return missing GT items and a short comment explaining likely why they were missed.\n"
+        "Return JSON only."
+    )
+
+    resp = _client.chat.completions.create(
+        model=model,
+        messages=[
+            {"role": "system", "content": system},
+            {"role": "user", "content": user},
+        ],
+        temperature=0.0,
+    )
+    raw = resp.choices[0].message.content.strip()
+
+    cleaned = raw.strip()
+    if cleaned.startswith("```"):
+        cleaned = cleaned.strip("`")
+        cleaned = cleaned.replace("json", "", 1).strip()
+
+    try:
+        parsed = json.loads(cleaned)
+    except Exception:
+        parsed = {
+            "recall": None,
+            "missing": [],
+            "comment": f"Invalid JSON from judge. Raw: {raw[:200]}...",
+        }
+
+    parsed.setdefault("recall", None)
+    parsed.setdefault("missing", [])
+    parsed.setdefault("comment", "")
+    return parsed
+
+
+# ------------------------------------------------------------
+# Main eval runner
+# ------------------------------------------------------------
+def run_eval_on_manifest_subset():
+    # Load GT + manifest
+    gt_rows = load_gt_rows(GT_PATH)
+    manifest_rows = load_manifest_rows()
+
+    # For v1: only evaluate PDFs that have GT matches
+    eval_rows = []
+
+    for m in manifest_rows:
+        pdf_name = (m.get("paper_name") or "").strip()
+        if not pdf_name:
+            continue
+
+        gt_bundle = compile_gt_for_pdf(gt_rows, pdf_name)
+        gt_list = gt_bundle["gt_list"]
+        gt_text = gt_bundle["gt_text"]
+
+        # Skip if no GT rows found for this file
+        if not gt_list:
+            continue
+
+        print(f"\n=== EVAL: {pdf_name} | GT items={len(gt_list)} ===")
+
+        # ---- Run 4 queries (agentic loop enabled) ----
+        # You can set max_retries=0 if you want to disable agentic retries.
+        out1 = agentic_answer(
+            pdf_name=pdf_name, query=Q1_MATERIAL, max_retries=1, initial_top_k=6
+        )
+        out2 = agentic_answer(
+            pdf_name=pdf_name, query=Q2_PRECURSORS, max_retries=1, initial_top_k=6
+        )
+        out3 = agentic_answer(
+            pdf_name=pdf_name, query=Q3_REAGENTS, max_retries=1, initial_top_k=6
+        )
+        out4 = agentic_answer(
+            pdf_name=pdf_name, query=Q4_METADATA, max_retries=1, initial_top_k=6
+        )
+
+        q1_text = out1["final_answer"]
+        q2_text = out2["final_answer"]
+        q3_text = out3["final_answer"]
+        q4_text = out4["final_answer"]
+
+        # ---- LLM recall scorer (recall-only + missing list) ----
+        score = llm_score_recall_missing(
+            pdf_name=pdf_name,
+            gt_list=gt_list,
+            q1_out=q1_text,
+            q2_out=q2_text,
+            q3_out=q3_text,
+            model=CHAT_MODEL,
+        )
+
+        recall = score.get("recall", "")
+        missing = score.get("missing", [])
+        comment = score.get("comment", "")
+
+        missing_str = "; ".join(missing) if isinstance(missing, list) else str(missing)
+        comments_str = f"Missing: {missing_str} | Comment: {comment}".strip()
+
+        eval_rows.append(
+            {
+                "pdf_name": pdf_name,
+                "q1_material_entities_output": q1_text,
+                "q2_precursors_output": q2_text,
+                "q3_reagents_output": q3_text,
+                "q4_metadata_output": q4_text,
+                "ground_truth_compiled": gt_text,
+                "recall": recall,
+                "llm_missing_and_comments": comments_str,
+            }
+        )
+
+    # Write eval CSV
+    fieldnames = [
+        "pdf_name",
+        "q1_material_entities_output",
+        "q2_precursors_output",
+        "q3_reagents_output",
+        "q4_metadata_output",
+        "ground_truth_compiled",
+        "recall",
+        "llm_missing_and_comments",
+    ]
+    with open(EVAL_OUT_CSV, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=fieldnames)
+        w.writeheader()
+        for r in eval_rows:
+            w.writerow(r)
+
+    print("\n====================================")
+    print(f"Eval complete. Rows written: {len(eval_rows)}")
+    print(f"Output CSV: {EVAL_OUT_CSV}")
+    print(f"OpenAI embedding model (Chroma): {EMBED_MODEL}")
+    print(f"OpenAI chat model (LLM): {CHAT_MODEL}")
+    print("====================================\n")
+
+
+# ------------------------------------------------------------
+# Run eval (uncomment to execute)
+# ------------------------------------------------------------
+run_eval_on_manifest_subset()

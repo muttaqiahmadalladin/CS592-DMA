@@ -1,0 +1,509 @@
+pdf_name,q1_material_entities_output,q2_precursors_output,q3_reagents_output,q4_metadata_output,ground_truth_compiled,recall,llm_missing_and_comments
+sciadv.adx3927.pdf,"The MATERIAL ENTITIES (final product / target compound(s) / synthesized materials) reported in this paper are:
+
+- Li6.5La3Zr1.5Ta0.5O12 (garnet structured oxide / solid-state electrolyte)  
+- BaCo0.8Sn0.2O3-σ (perovskite structured oxide)  
+- Gd1.5La0.5Zr2O7 (pyrochlore structured oxide)  
+- cubic Li5La3Ta2O12 (LLTO) (used as a templating intermediate)  
+- LiLa2TaO6 (intermediate phase)  
+- La3TaO7 (intermediate phase)  
+- Gd2Zr2O7  
+- La2Zr2O7  
+- BaCoO3-δ  
+- BaSnO3  
+- BaCoSnO3-δ  
+- .5Sb0.5O12 (LLZSO) (mentioned as similar to LLZTO)
+
+These materials represent three distinct compositions and crystal structures (garnet, perovskite, and pyrochlore) synthesized to validate the inducer-facilitated assembly through structural templating (i-FAST) methodology [abstract: CHUNK 1c81ef22a195999a:abstract:0; introduction: CHUNK 1c81ef22a195999a:introduction:1,2; methods: CHUNK 1c81ef22a195999a:methods:1; results: CHUNK 1c81ef22a195999a:results:10,11; discussion: CHUNK 1c81ef22a195999a:discussion:10,11].
+
+Note: The perovskite compound is reported as BaCo0.8Sn0.2O3 in the abstract and as BaCo0.8Sn0.2O3-σ or BaCo0.8Sn0.2O3-δ in other sections, indicating a slight variation in oxygen stoichiometry. Both forms are retained here to reflect this.","The precursors (raw materials / metal salts / oxides / powders) used as starting materials contributing elements to the final product are:
+
+- Li2CO3 (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+- La2O3 (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+- ZrO2 (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+- Ta2O5 powders (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+- Gd2O3 (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+- Ba2CO3 (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+- Co3O4 (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+- SnO2 (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+
+These were stoichiometrically mixed and ball-milled in isopropyl alcohol (IPA) for 12 hours to prepare precursor powders for synthesis [CHUNK 1c81ef22a195999a:methods:0,1].","The reagents used in the synthesis or experiments as extracted and consolidated from the provided sections are:
+
+Solid precursors and materials:
+- Gd2O3 (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+- La2O3 (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+- ZrO2 (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+- Ba2CO3 (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+- Co3O4 (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+- SnO2 (99.9%, Aladdin Biochemical Technology Co. Ltd., China)
+- 0.5 LiTaO3
+- 0.5 La2O2CO3
+- 0.5 LiLa2TaO6
+- 0.25 La2O2CO3
+- 1.5 ZrO2
+- 0.75 La2Zr2O7
+- 0.5 La3TaO7
+- 0.625 Li2CO3
+- 0.25 Li5La3Ta2O12
+- 0.375 La2O3
+- 0.75 La2Zr2O7
+- 2.625 Li2CO3
+- Li6.5La3Zr1.5Ta0.5O12
+- Gd1.5La0.5Zr2O7
+- BaCo0.8Sn0.2O3-σ
+
+Solvents:
+- Isopropanol (IPA) (used as solvent for ball milling)
+- Ethanol (used to dilute powders for TEM sample preparation)
+
+Other materials related to experimental setup:
+- Carbon strips (used as heating elements)
+- Carbon felt (used as heating element in ultrafast high-temperature synthesis)
+- Tungsten steel sheets (used as conductivity holder)
+- Inert gas atmosphere (used to establish sharp thermal gradient and rapid cooling during synthesis)
+
+No explicit acids, bases, catalysts, ligands, buffers, or additives beyond the above solid precursors, solvents, and materials are mentioned in the provided evidence.
+
+References: [CHUNK 1c81ef22a195999a:methods:1,2], [CHUNK 1c81ef22a195999a:results:1,11], [CHUNK 1c81ef22a195999a:discussion:1,11]","Final consolidated literature metadata / provenance:
+
+- DOI: 10.1126/sciadv.adx3927 (also cited as eadx3927 as article number)  
+- Article title: Unveiling phase evolution of complex oxides toward precise solid-state synthesis  
+- Authors: Lin Yang, Zhewen Zhu, Yitian Feng, Daxian Zuo, Shi Huang, Yao Yang, Lihui Zhou, Stephen J. Harris, Lin Zeng, Yizhou Zhu, Jiayu Wan (also referenced as Yang et al.; author initials L.Y., Z.Z., J.W., Y.Z., Y.F., D.Z., L.Z., S.H., Y.Y., S.J.H.)  
+- Journal name: Science Advances (Sci. Adv.)  
+- Year of publication: 2025  
+- Publisher: AAAS (American Association for the Advancement of Science)  
+
+Additional details:  
+- Volume and article number: Volume 11, eadx3927  
+- Publication date: 25 July 2025  
+- Source website: https://www.science.org (AAAS publisher site)
+
+No conflicts found among sections; all metadata consistently indicate the same article and provenance.","Li7La3Zr2O12; Li2CO3; La2O3; ZrO2; Li7La3Zr2O12 (LLZO) and Ta-induced Li6.5La3Zr1.5Ta0.5O12 (LLZTO) precursors were stoichiometrically mixed with Li2CO3 (99.9%; Aladdin Biochemical Technology Co. Ltd.; China; additional 10 wt % lithium was required to supplement the loss of lithium); La2O3 (99.9%; China); ZrO2 (99.9%; and Ta2O5 powders (99.9%; China) and then ball-milled in isopropyl alcohol (IPA) for 12 hours. After ball milling; the precursor solution was dried overnight at 80°C. Then; the obtained precursor powder was cold pressed into pellets with 12 mm in diameter for use. The synthesis process of Nb-induced Li6.5La3Zr1.5Nb0.5O12 (LLZNO) and Sb-induced Li6.5La3Zr1.5Sb0.5O12 (LLZSO) is similar to that of LLZTO.; Li6.5La3Zr1.5Ta0.5O12; Ta2O5; Li6.5La3Zr1.5Nb0.5O12; Li6.5La3Zr1.5Sb0.5O12; Gd2Zr2O7; Gd2O3; La2Zr2O7; and Gd1.5La0.5Zr2O7 precursors were stoichiometrically mixed with Gd2O3 (99.9%; and ZrO2 (99.9%; China) and then ball-milled in IPA for 12 hours. After ball milling; the obtained precursor powder was cold pressed into pellets with 12 mm in diameter for use.; Gd1.5La0.5Zr2O7; BaCoO3-δ; Ba2CO3; Co3O4; BaSnO3; and BaCoSnO3-δ precursors were stoichiometrically mixed with Ba2CO3 (99.9%; Co3O4 (99.9%; and SnO2 (99.9%; China) and then ball-milled
+in IPA for 12 hours. After ball milling; the obtained precursor powder was cold pressed into
+pellets with 12 mm in diameter for use.; SnO2; BaCoSnO3-δ",0.7894736842105263,"Missing: Li7La3Zr2O12; Li7La3Zr2O12 (LLZO) and Ta-induced Li6.5La3Zr1.5Ta0.5O12 (LLZTO) precursors were stoichiometrically mixed with Li2CO3 (99.9%; additional 10 wt % lithium was required to supplement the loss of lithium); La2O3 (99.9%; China); ZrO2 (99.9%; and Ta2O5 powders (99.9%; China) and then ball-milled in isopropyl alcohol (IPA) for 12 hours. After ball milling; the precursor solution was dried overnight at 80°C. Then; the obtained precursor powder was cold pressed into pellets with 12 mm in diameter for use. The synthesis process of Nb-induced Li6.5La3Zr1.5Nb0.5O12 (LLZNO) and Sb-induced Li6.5La3Zr1.5Sb0.5O12 (LLZSO) is similar to that of LLZTO. | Comment: Most chemical formulas and precursor materials were found, including Li2CO3, La2O3, ZrO2, Ta2O5, and others. However, several longer descriptive GT items that include procedural details, supplier info, and combined phrases were not matched because the system output focused on chemical names and formulas rather than full sentences or detailed procedural text. Also, the exact formula Li7La3Zr2O12 was not found, only related doped variants like Li6.5La3Zr1.5Ta0.5O12. Some GT items are partial phrases or sentences that do not appear verbatim in the system outputs."
+s44160-025-00752-4.pdf,"The MATERIAL ENTITIES (final product / target compound(s) / synthesized materials) reported in this paper are:
+
+- Pr–Cu oxide heterointerfaces (Pr6O11–Cu-SS)  
+- Pr6O11 (praseodymium oxide)  
+- Pr4+/Pr3+ structure stabilizing Cuδ+/Cu0 via Pr–O–Cu linkage forming stable oxide heterointerfaces  
+- ROx–Cu catalysts containing abundant oxide heterointerfaces  
+- C2+ alcohols  
+- Ethanol (C2H5OH / C2H5OH)  
+- n-Propanol (n-C3H7OH / n-C3H7OH)  
+
+These materials are involved in the CO2 electrolysis process to produce C2+ alcohols with high selectivity and efficiency [abstract; discussion].","The precursors that contribute elements to the final product are Pr6O11, Cu, Cu(CH3COO)2, Pr(CH3COO)3·6H2O, (NH4)2CO3, and KOH. These were used in various mole ratios and combinations in the synthesis of Pr6O11–Cu-SS, Pr6O11–Cu-CS, Pr6O11–Cu-SC catalysts, as well as CuO and Pr6O11 catalysts [CHUNK 38b3e915970c1a40:abstract:0], [CHUNK 38b3e915970c1a40:methods:0], [CHUNK 38b3e915970c1a40:methods:1].","The reagents used in the synthesis or experiments as extracted from the provided evidence are:
+
+- Acetone  
+- Nafion D-521 dispersion (5 wt%)  
+- 1 M KOH solution (used as electrolyte and filling solution for Hg/HgO reference electrode)  
+- 13CO2 gas (99.59 at.% 13C)  
+- Nickel foam (used as anode electrode and counter-electrode)  
+- PTFE-hydrophobized carbon fibre paper (commercial carbon paper TGP-H-060 with hydrophobic microporous coating layer YLS-30T)  
+
+No other solvents, acids/bases (other than KOH), catalysts, ligands, buffers, additives, oxidants, or reductants were explicitly mentioned in the provided sections.
+
+[citation: chunk 38b3e915970c1a40:methods:2]","DOI: https://doi.org/10.1038/s44160-025-00752-4  
+Article title: Electrocatalytic CO2 hydrogenation to C2+ alcohols catalysed by Pr–Cu oxide heterointerfaces  
+Authors: Jiyuan Liu, Pengsong Li, Shuaiqiang Jia, Yong Wang, Lihong Jing, Zhimin Liu, Jianling Zhang, Qingli Qian, Xinchen Kang, Xiaofu Sun, Qinggong Zhu, Buxing Han  
+Journal name: Nature Synthesis  
+Year of publication: 2025  
+Publisher: Nature Publication Group (also noted as Springer Nature Limited, part of Nature Publication Group)","Pr6O11–Cu-SS; Cu(CH3COO)2; Pr(CH3COO)3·6H2O; The catalysts were synthesized by a stepwise precipitation and stepwise calcination method using different mole ratios of the Cu(CH3COO)2 to Pr(CH3COO)3·6H2O. First; Cu(CH3COO)2 (1 mmol) and Pr(CH3COO)3·6H2O (4 mmol) were dissolved in a mixture of 100 ml deionized water and ethanol (3:7 vol/vol) by an ultrasonic device; and
+then heated to 50 °C with vigorous stirring. (NH4)2CO3 (3 mmol) was dissolved
+in 5 ml deionized water to form a precipitating agent; which was then slowly dropped into the previously prepared solution containing the precursors; and stirred for 30 min. Then the temperature was raised to 85 °C. KOH (10 mmol) was dissolved in 10 ml of deionized water to form a precipitating agent; which was slowly dropped into the prepared precipitating solution; and stirred for 2 h. The mixture was evaporated
+using a rotary evaporator and the solid was dried under vacuum at 120 °C for 12 h. After grinding the solid in an agate mortar; the powder was calcined under air at 500 °C for 3 h (heating rate; 10 °C min−1). After rinsing with deionized water and ethanol three times; the powder was dried at 80 °C for 12 h; and then calcined in argon at 600 °C for 2 h (heating rate; 2 °C min−1). A light grey powder was obtained and
+named as Pr6O11–Cu-SS (Pr6O11–Cu-4:1). The preparation methods of Pr6O11–Cu-9:1; Pr6O11–Cu-2:1; Pr6O11–Cu-1:1; Pr6O11–Cu-1:2; Pr6O11–Cu-1:4 and Pr6O11–Cu-1:9 electrocatalysts are similar to those of Pr6O11–Cu-SS; and the feeding ratios of Cu(CH3COO)2 to Pr(CH3COO)3·6H2O; and (NH4)2CO3 were changed to (mmol) 1:9:4; 1:2:2.5; 1:1:2.5; 2:1:4; 4:1:8 and 9:1:18; respectively.; Pr6O11–Cu-CS/Pr6O11–Cu-SC; The Pr6O11–Cu-CS catalyst was synthesized by a co-precipitation and stepwise calcination method. First; and then heated to 50 °C with vigorous stirring. A mixture of (NH4)2CO3 (3 mmol) and KOH (10 mmol) was dissolved in 15 ml deionized water
+to form a co-precipitating agent; which was then slowly dropped into the previously prepared mixed solvent containing the precursor; and stirred for 30 min. Then the temperature was raised to 85 °C stirring continued for 2 h. The mixture was evaporated using a rotary evaporator and dried under vacuum at 120 °C for 12 h. After grinding the solid with an agate mortar; 2 °C min−1). A light grey powder was obtained and named Pr6O11–Cu-CS. The Pr6O11–Cu-SC catalyst was synthesized by a stepwise precipitation and co-calcination method. The preparation method was similar to that of Pr6O11–Cu-SS; with the only difference being that the temperature of the first calcination process was raised to 600 °C; discarding the second calcination process in argon. A light brown powder was obtained and named Pr6O11–Cu-SC.; CuO; CuO and Pr6O11 catalysts were prepared following similar synthetic procedures
+as those for Pr6O11–Cu-SS catalyst; while 4 mmol Cu(CH3COO)2
+and 8 mmol KOH were used instead in preparation of CuO. Pr6O11
+catalyst was prepared with 4 mmol Pr(CH3COO)3·6H2O and 10 mmol
+(NH4)2CO3 were used.; Pr6O11; ROx–Cu catalysts (R = La; Ce; Nd; Sm; Eu; Tb; Gd and Er); Gd and Er) were prepared
+following the similar synthetic procedures to those for Pr6O11–Cu-SS
+catalysts; the amounts of starting precursors used are listed in Supplementary
+Table 2.",0.42,"Missing: The catalysts were synthesized by a stepwise precipitation and stepwise calcination method using different mole ratios of the Cu(CH3COO)2 to Pr(CH3COO)3·6H2O. First; Cu(CH3COO)2 (1 mmol) and Pr(CH3COO)3·6H2O (4 mmol) were dissolved in a mixture of 100 ml deionized water and ethanol (3:7 vol/vol) by an ultrasonic device; and
+then heated to 50 °C with vigorous stirring. (NH4)2CO3 (3 mmol) was dissolved
+in 5 ml deionized water to form a precipitating agent; which was then slowly dropped into the previously prepared solution containing the precursors; and stirred for 30 min. Then the temperature was raised to 85 °C. KOH (10 mmol) was dissolved in 10 ml of deionized water to form a precipitating agent; which was slowly dropped into the prepared precipitating solution; and stirred for 2 h. The mixture was evaporated
+using a rotary evaporator and the solid was dried under vacuum at 120 °C for 12 h. After grinding the solid in an agate mortar; the powder was calcined under air at 500 °C for 3 h (heating rate; 10 °C min−1). After rinsing with deionized water and ethanol three times; the powder was dried at 80 °C for 12 h; and then calcined in argon at 600 °C for 2 h (heating rate; 2 °C min−1). A light grey powder was obtained and
+named as Pr6O11–Cu-SS (Pr6O11–Cu-4:1). The preparation methods of Pr6O11–Cu-9:1; Pr6O11–Cu-2:1; Pr6O11–Cu-1:1; Pr6O11–Cu-1:2; Pr6O11–Cu-1:4 and Pr6O11–Cu-1:9 electrocatalysts are similar to those of Pr6O11–Cu-SS; and the feeding ratios of Cu(CH3COO)2 to Pr(CH3COO)3·6H2O; and (NH4)2CO3 were changed to (mmol) 1:9:4; 1:2:2.5; 1:1:2.5; 2:1:4; 4:1:8 and 9:1:18; respectively.; Pr6O11–Cu-CS/Pr6O11–Cu-SC; The Pr6O11–Cu-CS catalyst was synthesized by a co-precipitation and stepwise calcination method. First; and then heated to 50 °C with vigorous stirring. A mixture of (NH4)2CO3 (3 mmol) and KOH (10 mmol) was dissolved in 15 ml deionized water
+to form a co-precipitating agent; which was then slowly dropped into the previously prepared mixed solvent containing the precursor; and stirred for 30 min. Then the temperature was raised to 85 °C stirring continued for 2 h. The mixture was evaporated using a rotary evaporator and dried under vacuum at 120 °C for 12 h. After grinding the solid with an agate mortar; 2 °C min−1). A light grey powder was obtained and named Pr6O11–Cu-CS. The Pr6O11–Cu-SC catalyst was synthesized by a stepwise precipitation and co-calcination method. The preparation method was similar to that of Pr6O11–Cu-SS; with the only difference being that the temperature of the first calcination process was raised to 600 °C; discarding the second calcination process in argon. A light brown powder was obtained and named Pr6O11–Cu-SC.; CuO; CuO and Pr6O11 catalysts were prepared following similar synthetic procedures
+as those for Pr6O11–Cu-SS catalyst; while 4 mmol Cu(CH3COO)2
+and 8 mmol KOH were used instead in preparation of CuO. Pr6O11
+catalyst was prepared with 4 mmol Pr(CH3COO)3·6H2O and 10 mmol
+(NH4)2CO3 were used.; Pr6O11; ROx–Cu catalysts (R = La; Ce; Nd; Sm; Eu; Tb; Gd and Er); Gd and Er) were prepared
+following the similar synthetic procedures to those for Pr6O11–Cu-SS
+catalysts; the amounts of starting precursors used are listed in Supplementary
+Table 2. | Comment: The system outputs captured key chemical entities and precursors such as Pr6O11–Cu-SS, Cu(CH3COO)2, Pr(CH3COO)3·6H2O, (NH4)2CO3, KOH, and Pr6O11, but did not extract the longer descriptive procedural sentences and detailed synthesis steps present in the ground truth. The system focused on named materials and reagents rather than full procedural text, leading to missing many multi-sentence GT items that describe synthesis methods and conditions."
+Advanced Materials - 2025 - He - High‐Entropy Effect of Mesoporous Metal Oxides Promotes Tandem Catalysis for Efficient.pdf,"The MATERIAL ENTITIES (final product / target compound(s) / synthesized materials) reported in this paper are:
+
+- High-entropy mesoporous (CoMnFeNiCu)3O4 (also referred to as meso-(CoMnFeNiCu)3O4)  
+- Ammonia (NH3)  
+- High-entropy mesoporous metal oxides with 3D penetrated mesopores and adjustable metal compositions, including:  
+  - meso-Co3O4  
+  - meso-(CoMnFeNiZn)3O4  
+  - meso-(CoCrMnFeNi)3O4  
+  - meso-(CoCrFeNiCu)3O4  
+  - meso-(CoCrMnNiCu)3O4  
+  - p-(CoMnFeNiCu)3O4  
+  - meso-(CoMnFeNiCu)O  
+  - meso-CoMnFeNiCu  
+
+These materials were synthesized and evaluated as electrocatalysts for efficient NH3 electrosynthesis via nitrate reduction reaction (NO3−RR) [CHUNK 9b4450ea8c73ee78:abstract:0; 9b4450ea8c73ee78:introduction:1,2; 9b4450ea8c73ee78:results:0,1,2,4,5].","The precursors (raw materials / metal salts) contributing elements to the final high-entropy mesoporous metal oxide products, excluding templates or solvents, are metal nitrates with exact chemical names/formulas as follows:
+
+- Cobalt nitrate: Co(NO3)2  
+- Manganese nitrate: Mn(NO3)2  
+- Iron nitrate: Fe(NO3)3  
+- Nickel nitrate: Ni(NO3)2  
+- Copper nitrate: Cu(NO3)2  
+
+These five metal nitrates were directly mixed with the KIT-6 template in ethanol and then annealed to form the main product meso-(CoMnFeNiCu)3O4 [chunks 9b4450ea8c73ee78:results:0; 9b4450ea8c73ee78:discussion:0].
+
+Additionally, for other high-entropy mesoporous metal oxide compositions, metal nitrates of zinc and chromium were also used as precursors, though their exact chemical formulas were not explicitly specified but are implied to be metal nitrates similar to the above (e.g., Zn(NO3)2, Cr(NO3)3). These were employed to prepare variants such as meso-(CoMnFeNiZn)3O4, meso-(CoCrMnFeNi)3O4, meso-(CoCrFeNiCu)3O4, and meso-(CoCrMnNiCu)3O4 [chunk 9b4450ea8c73ee78:results:2].
+
+No other precursors such as oxides or powders were explicitly mentioned as starting materials contributing elements to the final products in the provided evidence.
+
+Templates (KIT-6) and solvents (ethanol) are excluded as per the question.
+
+References:  
+- [chunks 9b4450ea8c73ee78:results:0, 9b4450ea8c73ee78:results:2]  
+- [chunk 9b4450ea8c73ee78:discussion:0]  
+- [chunks 9b4450ea8c73ee78:introduction:1, 9b4450ea8c73ee78:introduction:2]","The reagents used in the synthesis or experiments, consolidated from all sections, are:
+
+- Nitrate anions (NO3−)  
+- Nitrite (NO2−)  
+- Ammonia (NH3)  
+- Benzyl alcohol  
+- Water (H2O)  
+- 1.0 m KOH (potassium hydroxide)  
+- 0.10 m KNO3 (potassium nitrate)  
+- Mesoporous metal oxides, specifically high-entropy mesoporous (CoMnFeNiCu)3O4  
+- Cobalt (Co)  
+- Copper (Cu)  
+- Noble metals: Pt, Ru, Rh  
+
+Notes:  
+- ""Alkaline condition"" mentioned in the abstract implies use of a base, which is specified as 1.0 m KOH in other sections.  
+- Benzyl alcohol is used as a substrate in the benzyl alcohol oxidation reaction at the anode.  
+- No specific ligands, buffers, additives, catalysts beyond the metals and metal oxides listed, or explicit oxidants/reductants other than those implied by the reagents above were mentioned.  
+
+Citations: [CHUNK 9b4450ea8c73ee78:abstract:0], [CHUNK 9b4450ea8c73ee78:introduction:0], [CHUNK 9b4450ea8c73ee78:introduction:1], [CHUNK 9b4450ea8c73ee78:introduction:2], [CHUNK 9b4450ea8c73ee78:results:2], [CHUNK 9b4450ea8c73ee78:results:3], [CHUNK 9b4450ea8c73ee78:results:4], [CHUNK 9b4450ea8c73ee78:results:7], [CHUNK 9b4450ea8c73ee78:results:8], [CHUNK 9b4450ea8c73ee78:discussion:3]","DOI: 10.1002/adma.202508982  
+Article title: High-Entropy Effect of Mesoporous Metal Oxides Promotes Tandem Catalysis for Efficient Ammonia Electrosynthesis from Nitrate  
+Authors: Hangjuan He, Huiqin Yao, Lizhi Sun, Yuyang Yang, Zhen-An Qiao, and Ben Liu  
+Journal name: Advanced Materials (Adv. Mater.)  
+Year of publication: 2025  
+Publisher: Wiley-VCH GmbH","meso-(CoMnFeNiCu)3O4; Co(NO3)2; Mn(NO3)2; Fe(NO3)3; Ni(NO3)2; and Cu(NO3)2; five metal nitrates (Co(NO3)2; and Cu(NO3)2) were directly mixed with KIT-6 in ethanol; followed by the evaporation of ethanol at room temperature under the gentle stirring. Then; the mixture was directly annealed at 550 °C for 4 h to form highentropy metal oxides within mesoporous channels. After that; the KIT-6 template was selectively removed by hot KOH and further cleaned with H2O/ethanol for three times. Finally; high entropy meso-(CoMnFeNiCu)3O4 with surface-clean metal sites was collected after being dried at 60 °C before use.; meso-(CoMnFeNiCu)O; the mixture  was prepared by annealing the mixtures at 300 °C in H2/N2 (5:95) for 2 h; After that; meso-CoMnFeNiCu; the mixture  was prepared by annealing the mixtures at 500 °C in H2/N2 (5:95) for 2 h; monometallic meso-
+Co3O4 and other high-entropymesoporous oxides; but with different nitrates as the metal sources.; prepared by the same nanocasting routes but with different nitrates as the metal sources.",0.6,"Missing: and Cu(NO3)2; five metal nitrates (Co(NO3)2; and Cu(NO3)2) were directly mixed with KIT-6 in ethanol; followed by the evaporation of ethanol at room temperature under the gentle stirring. Then; the mixture was directly annealed at 550 °C for 4 h to form highentropy metal oxides within mesoporous channels. After that; the KIT-6 template was selectively removed by hot KOH and further cleaned with H2O/ethanol for three times. Finally; high entropy meso-(CoMnFeNiCu)3O4 with surface-clean metal sites was collected after being dried at 60 °C before use.; the mixture  was prepared by annealing the mixtures at 300 °C in H2/N2 (5:95) for 2 h; After that; the mixture  was prepared by annealing the mixtures at 500 °C in H2/N2 (5:95) for 2 h; monometallic meso-
+Co3O4 and other high-entropymesoporous oxides; but with different nitrates as the metal sources.; prepared by the same nanocasting routes but with different nitrates as the metal sources. | Comment: The system correctly identified the main chemical species and precursors such as meso-(CoMnFeNiCu)3O4 and the metal nitrates Co(NO3)2, Mn(NO3)2, Fe(NO3)3, Ni(NO3)2, Cu(NO3)2. However, it missed many GT items that are procedural descriptions or phrases rather than distinct chemical entities, such as detailed synthesis steps, phrases including 'and Cu(NO3)2' as part of longer text, and procedural details about annealing, template removal, and drying. These are not chemical names or formulas but process descriptions, which the system did not extract as separate items. This explains the partial recall and missing items mostly being procedural text rather than chemical names."
+s41563-025-02287-7.pdf,"The exact chemical names/formulas of the final product, target compounds, or synthesized materials reported in this paper, excluding electrode materials or references to other compounds, are:
+
+- P2-NaxTiS2  
+- P3-NaxVS2  
+- O3-NaxTiS2  
+- NaTiyV1−yS2  
+- NaCryTi1−yS2  
+- NaxCrS2  
+- NaxMS2 (M = Ti, V, Cr or mixtures)  
+- Layered oxide compounds synthesized from Na2O2 and CoO or NiO2 (exact formulas not specified)  
+
+Note: Nax[Fe1/2Mn1/2]O2 is mentioned in references but likely as a layered oxide cathode rather than a synthesized target compound in this paper.
+
+References: [methods:18], [discussion:0,2]","The precursors contributing elements to the final product are:
+
+- Sodium sulfide (Na2S; Alfa Aesar)
+- Sulfur (Sigma Aldrich)
+- Elemental transition metals:
+  - Titanium (Alfa Aesar, 325 mesh, 99%)
+  - Vanadium (abcr, 325 mesh, 99.5%)
+  - Chromium (Sigma Aldrich, 100 mesh, 99.5%)
+- Sodium peroxide (Na2O2)
+- Cobalt oxide (CoO)
+- Nickel dioxide (NiO2)
+- Metal sulfides and layered sulfide cathodes (CAMs) of the form:
+  - NaxMS2 where M = Ti, V, Cr or mixtures
+  - NaxTiS2
+  - NaxVS2
+  - NaTi0.5V0.5S2
+  - NaxCrS2
+  - NaCr0.67Ti0.33S2
+  - NaCr0.5Ti0.5S2
+  - NaCr0.33Ti0.67S2
+
+These precursors collectively contribute the elements Na, Ti, V, Cr, Co, Ni, O, and S to the final products [paper:methods:18; discussion:0; discussion:2].","The reagents (solvents, acids/bases, catalysts, ligands, buffers, additives, oxidants/reductants) used in the synthesis or experiments as extracted from the provided sections are:
+
+- Sodium sulfide (Na2S; Alfa Aesar)  
+- Sulfur (Sigma Aldrich)  
+- Elemental transition metals: titanium (Alfa Aesar, 325 mesh, 99%), vanadium (abcr, 325 mesh, 99.5%), chromium (Sigma Aldrich, 100 mesh, 99.5%)  
+- Quartz tubes (predried before use)  
+- Sodium peroxide (Na2O2)  
+- Cobalt oxide (CoO)  
+- Nickel dioxide (NiO2)  
+- C65 carbon black (MTI)  
+- Polyvinylidene fluoride (MTI)  
+- Carbon-coated aluminium foil (MTI)  
+- Sodium hexafluorophosphate (NaPF6; E-lyte, >99%)  
+- Ethylene carbonate (EC; Sigma Aldrich, 99%)  
+- Dimethyl carbonate (DMC; Sigma Aldrich, ≥99%)  
+- Propylene carbonate (PC; Sigma Aldrich, 99.7%)  
+- 2G (diglyme; Sigma Aldrich, 99.5%)  
+- Molecular sieves (3-Å and 4-Å; Carl Roth) for drying solvents  
+- Sodium metal discs (BASF)  
+- Glass microfibre filters (Whatman, GF/A) as separators  
+- Mylar foil (23 μm thickness) as window material in operando cells  
+- NaF (used in NMR experiments)  
+
+Additional solvents mentioned in the discussion section include glymes and their derivatives as electrolyte solvents, specifically diglyme (2G), ethylene carbonate/dimethyl carbonate (EC/DMC) electrolytes, and propylene carbonate (PC). No acids, bases, catalysts, ligands, buffers, additives, oxidants, or reductants were explicitly mentioned beyond those listed above.
+
+All processes were carried out in an argon atmosphere with oxygen and water content <0.1 ppm unless otherwise noted. Quartz tubes were sealed under vacuum for heating. Electrolytes were prepared by drying solvents with molecular sieves and stirring for at least 6 hours before use [methods section: chunks 8e4654f48b734e0e:methods:18,19,20; discussion section: chunks 8e4654f48b734e0e:discussion:0,1,2].","DOI: 10.1038/s41563-025-02287-7  
+Article title: Solvent co-intercalation in layered cathode active materials for sodium-ion batteries  
+Authors: Yanan Sun, Gustav Åvall, Shu-Han Wu, Guillermo A. Ferrero, Annica Freytag, Pedro B. Groszewicz, Hui Wang, Katherine A. Mazzio, Matteo Bianchini, Volodymyr Baran, Sebastian Risse, Philipp Adelhelm  
+Journal name: Nature Materials  
+Year of publication: 2025  
+Publisher: Nature Publication Group
+
+Notes:  
+- The article title and full author list are explicitly provided in the abstract section.  
+- The year 2025 is explicitly stated in the methods section and inferred in the discussion section.  
+- The journal name and publisher are consistently identified as Nature Materials and Nature Publication Group, respectively.","NaxTiS2/P3-NaxVS2/O3-NaxTiS2; sodium sulfide; elemental transition metal; The appropriate amounts of sodium sulfide (Na2S; Alfa Aesar); sulfur (Sigma Aldrich) and elemental transition metal (titanium; Alfa
+Aesar; 325 mesh; 99%; vanadium; abcr; 99.5%; chromium; Sigma Aldrich; 100 mesh; 99.5%) were well ground and mixed with
+a mortar and pestle in an argon-filled glovebox (MBRAUN) with an
+oxygen and water content of <0.1 ppm. The mixture was then placed
+in a quartz tube which was sealed under vacuum and heated slowly to
+a target temperature in a muffle furnace (Nabertherm). After being
+kept at the target temperature for a few hours/days; the quartz tube
+was slowly cooled down or quenched in air. The target temperature
+for preparing P2-NaxTiS2 and P3-NaxVS2 was 750 °C; whereas that
+for O3-NaxTiS2 was 430 °C. The NaTiyV1−yS2; NaCryTi1−yS2 and NaxCrS2
+were prepared according to previous literature methods36; 37. After
+transferring the quartz tube into the glovebox; the quartz tube
+was broken and the obtained sample was ground. For the synthesis
+of layered oxide compounds; Na2O2 and CoO or NiO2 were used as precursors; and the compounds were synthesized at high temperatures
+(450 or 850 °C) in air or in an oxygen atmosphere38; 39. Because the
+samples are air- and moisture-sensitive; all the processes are carried
+out in an argon atmosphere unless otherwise noted; and the quartz
+tubes were predried before use.; NaTiyV1−yS2; NaCryTi1−yS2 and NaxCrS2",0.88,"Missing: Alfa
+Aesar; 99%; 99.5%) were well ground and mixed with
+a mortar and pestle in an argon-filled glovebox (MBRAUN) with an
+oxygen and water content of <0.1 ppm. The mixture was then placed
+in a quartz tube which was sealed under vacuum and heated slowly to
+a target temperature in a muffle furnace (Nabertherm). After being
+kept at the target temperature for a few hours/days; the quartz tube
+was slowly cooled down or quenched in air. The target temperature
+for preparing P2-NaxTiS2 and P3-NaxVS2 was 750 °C; whereas that
+for O3-NaxTiS2 was 430 °C. The NaTiyV1−yS2; NaCryTi1−yS2 and NaxCrS2
+were prepared according to previous literature methods36; 37. After
+transferring the quartz tube into the glovebox; the quartz tube
+was broken and the obtained sample was ground. For the synthesis
+of layered oxide compounds; and the compounds were synthesized at high temperatures
+(450 or 850 °C) in air or in an oxygen atmosphere38; 39. Because the
+samples are air- and moisture-sensitive; all the processes are carried
+out in an argon atmosphere unless otherwise noted; and the quartz
+tubes were predried before use. | Comment: Most chemical names, formulas, and suppliers were found, including precursors and reagents. Missing items are mostly longer procedural text fragments or formatting variants (e.g., 'Alfa\nAesar' with newline, detailed temperature and procedural descriptions) that were not extracted as discrete chemical entities or phrases. The system focused on chemical names, formulas, and suppliers but did not extract extended procedural sentences or multi-line text blocks."
+s44160-025-00782-y.pdf,"The MATERIAL ENTITIES (final product / target compound(s) / synthesized materials) reported in this paper are:
+
+- Single-atom Pd–O catalytic sites with different coordination environments, specifically Pd–O3 coordinated single sites (Pd–O3/BWO) and Pd–O4/BWO [abstract; results; discussion].
+- Palladium nanoparticles loaded on Bi2WO6 support (PdNP/BWO) [methods; results].
+- Bi2WO6 support (BWO) [abstract; results; discussion].
+- Benzaldehyde, as the selective oxidation product, intermediate oxidation product, and target product of toluene oxidation [abstract; methods; results; discussion].
+- Benzoic acid, as another toluene oxidation product [results].
+- Toluene, used as the substrate in the photocatalytic reactions [methods; results].
+
+Note: The paper reports both single-atom Pd–O sites (Pd–O3/BWO, Pd–O4/BWO) and palladium nanoparticles (PdNP/BWO) supported on Bi2WO6, indicating the presence of different Pd species in the catalytic system.
+
+References: [e3e5ce5d8a0ffc97:abstract:0], [chunk:methods:1,2], [e3e5ce5d8a0ffc97:results:2,5,9,10,11], [CHUNK e3e5ce5d8a0ffc97:discussion:0]","The precursors that contribute elements to the final product include:
+
+- Bi2WO6  
+- BiOBr  
+- BiOCl (amorphous nanosheet powder)  
+- TiO2  
+- PdCl2  
+- K2PdCl6  
+
+Additional chemicals used in the synthesis process, serving as reagents or stabilizers, include:
+
+- HNO3 (1.3 M) solution  
+- Acetonitrile (as solvent for PdCl2)  
+- Ascorbic acid  
+- Citric acid  
+- Polyvinylpyrrolidone (mol. wt, 55,000)  
+- Deionized water  
+
+Note: Bi2WO6, BiOBr, and BiOCl are oxide semiconductors providing Bi, W, O, and Cl elements. PdCl2 and K2PdCl6 provide Pd. TiO2 is mentioned as an example of oxide semiconductor photocatalysts but its direct role as a precursor in the final product is not explicitly detailed.  
+[Citations: abstract (e3e5ce5d8a0ffc97:abstract:0), methods (e3e5ce5d8a0ffc97:methods:0,1)]","The reagents used in the synthesis or experiments, consolidated from the provided sections, are:
+
+- citric acid  
+- polyvinylpyrrolidone (mol. wt, 55,000)  
+- deionized water  
+- K2PdCl6 solution (1 mg ml−1)  
+- toluene  
+- acetonitrile  
+- O2 (oxygen)  
+- compressed air  
+- K2S2O8 (potassium persulfate)  
+- 2,2′,6,6′-tetramethylpiperidine-1-oxyl (TEMPO)  
+- Triethanolamine (TEOA)  
+- Butylated hydroxytoluene (BHT)  
+- p-Benzoquinone (PBQ)  
+- 5,5-dimethyl-1-pyrroline N-oxide (DMPO)  
+- Argon (Ar) gas  
+- Light irradiation (photocatalysis)
+
+Notes:  
+- Acetonitrile and oxygen (O2) appear in both methods and results sections.  
+- Compressed air is mentioned in methods, while argon gas is mentioned in results for anaerobic conditions.  
+- Light irradiation is noted as a reaction condition in results.  
+- No explicit catalysts or ligands beyond the Pd/BWO catalysts themselves were specified.
+
+References:  
+[e3e5ce5d8a0ffc97:methods:1,2], [e3e5ce5d8a0ffc97:results:3,5]","DOI: 10.1038/s44160-025-00782-y
+
+Article title: Regulation of Pd single-atom coordination for enhanced photocatalytic oxidation of toluene to benzaldehyde
+
+Authors: Ruiyi Sun, Xing Cao, Junguo Ma, Hsiao-Chien Chen, Chen Chen, Qing Peng, Yadong Li
+
+Journal name: Nature Synthesis
+
+Year of publication: 2025 (corrected publication year)
+
+Publisher: Nature Publication Group (also referenced as Springer Nature Limited / Springer Nature)
+
+Notes on publisher naming: The publisher is referred to as Nature Publication Group and Springer Nature Limited (Springer Nature) in different sections, which are related entities; Nature Synthesis is a journal under the Nature portfolio managed by Springer Nature.",Pd/BWO (Bi2WO6); Bi2WO6; BiOCl; PdCl2; First; 0.3 g Bi2WO6/amorphous BiOCl nanosheet powder was dispersed in 11 ml HNO3 (1.3 M) solution and stirred for 4 h. The products were then collected by centrifugation and washed with deionized water until the supernatant solution was neutral. After freeze-drying for 2 days; 0.15 g of the sample was treated in a tube furnace with 5 vol% H2/Ar gas at 150 °C for 5 h to introduce defects. The resulting sample was named BWO. Palladium single-atom loading was performed by a typical incipient wet-impregnation method: to prepare 0.05 wt%Pd–O3/BWO; 50 mg of BWO nanosheet was impregnated with 100 μl of 0.25 mg Pd ml−1 PdCl2/acetonitrile solution. After impregnation; the sample was dried at 60 °C for 30 min and then calcinated in a muffle furnace at 175 °C for 3 h. The impregnation step remained the same for preparing 0.05 wt% Pd–O4/BWO; apart from changing the calcination temperature to 250 °C. Palladium nanoparticle loading was followed by thermal reduction: for the preparation of 0.5 wt% PdNp/BWO; 100 mg BWO; 7.5 mg ascorbic acid; 7.5 mg citric acid and 25 mg polyvinylpyrrolidone (mol. wt; 55; 000) were added to 9 ml deionized water at 80 °C under vigorous stirring. After 30 min; 1.85 ml of 1 mg ml−1 K2PdCl6 solution was injected into the solution dropwise and kept stirring for 4 h. Finally; the solid was collected by centrifugation; washed with deionized water and dried at 60 °C overnight; after which the supernatant was almost transparent; indicating the successful loading of palladium nanoparticles on the support.,0.7894736842105263,"Missing: First; 0.3 g Bi2WO6/amorphous BiOCl nanosheet powder was dispersed in 11 ml HNO3 (1.3 M) solution and stirred for 4 h. The products were then collected by centrifugation and washed with deionized water until the supernatant solution was neutral. After freeze-drying for 2 days; 0.15 g of the sample was treated in a tube furnace with 5 vol% H2/Ar gas at 150 °C for 5 h to introduce defects. The resulting sample was named BWO. Palladium single-atom loading was performed by a typical incipient wet-impregnation method: to prepare 0.05 wt%Pd–O3/BWO; 50 mg of BWO nanosheet was impregnated with 100 μl of 0.25 mg Pd ml−1 PdCl2/acetonitrile solution. After impregnation; the sample was dried at 60 °C for 30 min and then calcinated in a muffle furnace at 175 °C for 3 h. The impregnation step remained the same for preparing 0.05 wt% Pd–O4/BWO; apart from changing the calcination temperature to 250 °C. Palladium nanoparticle loading was followed by thermal reduction: for the preparation of 0.5 wt% PdNp/BWO; 100 mg BWO; 7.5 mg ascorbic acid; 7.5 mg citric acid and 25 mg polyvinylpyrrolidone (mol. wt; 55; 000) were added to 9 ml deionized water at 80 °C under vigorous stirring. After 30 min; 1.85 ml of 1 mg ml−1 K2PdCl6 solution was injected into the solution dropwise and kept stirring for 4 h. Finally; the solid was collected by centrifugation; washed with deionized water and dried at 60 °C overnight; after which the supernatant was almost transparent; indicating the successful loading of palladium nanoparticles on the support. | Comment: The system outputs include all key chemical species and reagents but do not extract or reproduce the lengthy procedural text segments from the ground truth, which are detailed experimental steps rather than discrete chemical entities or reagents. Also, the GT item 'First' is a standalone word likely from a sentence start and not a chemical or reagent, so it was not matched."
+s41586-025-08978-0.pdf,"The MATERIAL ENTITIES (final product / target compound(s) / synthesized materials) reported in this paper are:
+
+- Encapsulated Co–Ni alloy catalyst using Sm2O3-doped CeO2 (SDC) [abstract, discussion]
+- MxNi1−x@SDC (where M includes Mn, Fe, Co, Cu, Zn, Mo, In, or Sn) synthesized by a sol–gel method [methods]
+- CoxNi1−x@SDC catalysts with different molar ratios of Co and Ni [methods]
+- Pure SDC sample without addition of Ni(NO3)2·6H2O or a second metal salt [methods]
+- Co0.5Ni0.5–SDC without an encapsulated structure synthesized by a step-wise sol–gel method [methods]
+- LSCF synthesized by a modified sol–gel method [methods]
+
+Note: The abstract and discussion refer to the encapsulated Co–Ni alloy catalyst using Sm2O3-doped CeO2 (SDC), which aligns with the CoxNi1−x@SDC catalysts described in the methods.","The precursors that contribute elements to the final product are:
+
+- Sm2O3-doped CeO2
+- Co–Ni alloy
+- Nickel(II) nitrate hexahydrate (Ni(NO3)2·6H2O)
+- Manganese(II) nitrate hexahydrate (Mn(NO3)2·6H2O)
+- Iron(III) nitrate nonahydrate (Fe(NO3)3·9H2O)
+- Cobalt(II) nitrate hexahydrate (Co(NO3)2·6H2O)
+- Copper(II) nitrate trihydrate (Cu(NO3)2·3H2O)
+- Zinc nitrate hexahydrate (Zn(NO3)2·6H2O)
+- Ammonium heptamolybdate tetrahydrate ((NH4)6Mo7O24·4H2O)
+- Indium(III) nitrate hydrate (In(NO3)3·H2O)
+- Tin(II) chloride (SnCl2)
+- Cerium(III) nitrate hexahydrate (Ce(NO3)3·6H2O)
+- Samarium(III) nitrate hexahydrate (Sm(NO3)3·6H2O)
+- Lanthanum(III) nitrate hexahydrate (La(NO3)3·6H2O)
+- Strontium nitrate (Sr(NO3)2)
+- Copper(II) oxide (CuO)
+- SDC powder (used as a powder precursor in some syntheses)
+
+These precursors were used in various sol–gel synthesis steps to prepare MxNi1−x@SDC, CoxNi1−x@SDC catalysts, Co0.5Ni0.5–SDC, and LSCF materials [abstract; methods].","The reagents used in the synthesis or experiments include:
+
+- Sm2O3-doped CeO2 (used as a doped material in the encapsulated Co–Ni alloy catalyst) [abstract].
+- Nickel(II) nitrate hexahydrate (Ni(NO3)2·6H2O)
+- Manganese(II) nitrate hexahydrate (Mn(NO3)2·6H2O)
+- Iron(III) nitrate nonahydrate (Fe(NO3)3·9H2O)
+- Cobalt(II) nitrate hexahydrate (Co(NO3)2·6H2O)
+- Copper(II) nitrate trihydrate (Cu(NO3)2·3H2O)
+- Ammonium heptamolybdate tetrahydrate ((NH4)6Mo7O24·4H2O)
+- Indium(III) nitrate hydrate (In(NO3)3·H2O)
+- Tin(II) chloride (SnCl2)
+- Citric acid
+- Ethylene glycol
+- Cerium(III) nitrate hexahydrate (Ce(NO3)3·6H2O)
+- Samarium(III) nitrate hexahydrate (Sm(NO3)3·6H2O)
+- Ethylenediaminetetraacetic acid
+- Ammonia solution (25%)
+- Lanthanum(III) nitrate hexahydrate (La(NO3)3·6H2O)
+- Strontium nitrate (Sr(NO3)2)
+- LSGM (material, likely a solid electrolyte)
+- Copper(II) oxide (CuO)
+- Dispersant (2%, Fiaxell SOFC Technologies)
+- Binder (30%, Fiaxell SOFC Technologies)
+- Carbon dioxide (CO2)
+- Water (H2O) as solvent
+- Aqueous ammonia solution (25 wt.%) used to adjust pH to 8
+- Air (used during heat treatments)
+- 20 vol.% H2 diluted with N2 (used for catalyst reduction)
+- Nitrogen (N2) (used for sample protection and transfer)
+
+These reagents cover solvents, acids, bases, catalysts or metal precursors, ligands, additives, and gases used in the synthesis and electrochemical experiments [methods; abstract].","DOI: 10.1038/s41586-025-08978-0 (also given as https://doi.org/10.1038/s41586-025-08978-0)  
+Article title: Encapsulated Co–Ni alloy boosts high-temperature CO2 electroreduction  
+Authors: Wenchao Ma, Jordi Morales-Vidal, Jiaming Tian, Meng-Ting Liu, Seongmin Jin, Wenhao Ren, Julian Taubmann, Christodoulos Chatzichristodoulou, Jeremy Luterbacher, Hao Ming Chen, Núria López, Xile Hu (also abbreviated as W.M., J. Tian, W.R., X.H., J.M.-V., N.L., H.M.C., S.J., J.L., J. Taubmann, C.C., M.-T.L., and others)  
+Journal name: Nature  
+Year of publication: Conflict in year: 2024 (from methods section) vs. 2025 (from abstract and discussion). Both years are noted.  
+Publisher: Nature Publication Group (also referred to as Springer Nature)  
+
+Notes:  
+- The DOI and journal name clearly indicate publication in Nature under Nature Publication Group/Springer Nature.  
+- The article title and full author list are from the abstract section; methods section provides abbreviated author names.  
+- Year of publication is conflicting: methods section suggests 2024, while abstract and discussion indicate 2025. Both are retained.","MxNi1−x@SDC (M is the secondary metal depending on the precursor; SDC is Sm2O3-doped CeO2); 1:Ni(NO3)2·6H2O; 2:Mn(NO3)2·6H2O; Fe(NO3)3·9H2O; Co(NO3)2·6H2O; Cu(NO3)2·3H2O; Zn(NO3)2·6H2O; (NH4)6Mo7O24·4H2O; In(NO3)3·H2O or SnCl2; MxNi1−x@SDC was synthesized using a sol–gel method. First; 20 mmol of Ni(NO3)2·6H2O and 20 mmol of a second metal salt; which included Mn(NO3)2·6H2O; were dissolved in 50 ml of H2O at 100 °C under vigorous stirring. Then; 100 mmol of citric acid and 100 mmol ethylene glycol were added to the solution to form a sol. Subsequently; 8 mmol of Ce(NO3)3·6H2O and 2 mmol of Sm(NO3)3·6H2O were added. The reaction was kept at 100 °C for about 3 h to evaporate H2O from the system. The remaining solvent was removed at 300 °C overnight in an oven; followed by heat treatment in air at 600 °C for 5 h with a ramping rate of 5 °C min−1. By changing the feeding molar ratio of Ni(NO3)2·6H2O and Co(NO3)2·6H2O while keeping their total amounts to 40 mmol; we obtained CoxNi1−x@SDC catalysts with different molar ratios of Co and Ni. A pure SDC sample without addition of Ni(NO3)2·6H2O or a second metal salt was also prepared.; Co0.5Ni0.5–SDC without an encapsulated structure; Ni(NO3)2·6H2O; Co0.5Ni0.5–SDC without an encapsulated structure was synthesized
+using a step-wise sol–gel method. First; pure SDC powder was first
+synthesized as described. Second; 10 mmol of SDC powder was dispersed
+in 50 ml of H2O at 100 °C under vigorous stirring; and 20 mmol of
+Ni(NO3)2·6H2O and 20 mmol of Co(NO3)2·6H2O were then added to the
+solution. Subsequently; 80 mmol of citric acid and 80 mmol ethylene
+glycol were added to form a sol. The reaction was kept at 100 °C for
+about 3 h to evaporate H2O from the system. The remaining solvent was
+removed at 300 °C overnight in an oven; followed by heat treatment in
+air at 600 °C for 5 h with a ramping rate of 5 °C min−1.Co0.5Ni0.5–SDC without an encapsulated structure was synthesized
+using a step-wise sol–gel method. First; followed by heat treatment in
+air at 600 °C for 5 h with a ramping rate of 5 °C min−1.; La0.6Sr0.4Co0.2Fe0.8O3-δ (LSCF); La(NO3)3·6H2O; Sr(NO3)2; Co(NO3)2·6H2O and
+ Fe(NO3)3·9H2O; LSCF was synthesized using a modified sol–gel method33. First; 40 mmol of ethylenediaminetetraacetic acid was added to 40 ml of a 25 wt.% aqueous ammonia solution. Subsequently; 12 mmol of La(NO3)3·6H2O; 8 mmol of Sr(NO3)2; 4 mmol of Co(NO3)2·6H2O and 16 mmol of Fe(NO3)3·9H2O were added. Next; 60 mmol of citric acid
+was added; and the solution pH was adjusted to 8 by addition of more aqueous ammonia solution. The resulting solution was heated at 100 °C under vigorous stirring for about 3 h to evaporate H2O from the system. The remaining solvent was removed at 120 °C overnight; followed by heat treatment in air at 950 °C for 5 h with a ramping rate of 10 °C min−1.LSCF was synthesized using a modified sol–gel method33. First; followed by heat treatment in air at 950 °C for 5 h with a ramping rate of 10 °C min−1.",1.0,"Missing:  | Comment: All ground truth items are present in the system outputs, either explicitly or as equivalent chemical names and descriptions. The system correctly identified all listed precursors, materials, and synthesis steps."
+damacet-et-al-2025-electronic-textiles-based-on-conductive-metal-organic-frameworks-as-scavengers-and-sensors-of-toxic.pdf,"The MATERIAL ENTITIES (final product / target compound(s) / synthesized materials) reported in this paper are:
+
+- Ni3(HHTP)2  
+- Cu3(HHTP)2  
+- Ni3(HITP)2  
+- Cu3(HITP)2  
+- Ni3(HITP)2 grafted onto cotton textiles as an electronic textile (MOF@textile composite formed by grafting Ni3(HITP)2 onto cotton fabrics using a layer-by-layer (LbL) approach)  
+- HATP·6HCl (Triphenylene-2,3,6,7,10,11-hexaamine hexahydrochloride) molecular precursor  
+
+These materials are layered, conductive metal−organic frameworks (cMOFs) based on hexahydroxy- and hexaimino-triphenylene (HHTP and HITP) cores coordinated with nickel and copper metal ions, synthesized via solvothermal procedures and characterized as microcrystalline powders with well-defined rod-like morphologies and high phase purity [abstract; introduction; results; discussion].","The precursors that contribute elements to the final product are:
+
+- Hexahydroxy-triphenylene (HHTP)  
+- Hexaimino-triphenylene (HITP)  
+- HATP·6HCl (Triphenylene-2,3,6,7,10,11-hexaamine hexahydrochloride) molecular precursor  
+- Nickel ions (Ni2+) (from nickel salts or sources)  
+- Copper ions (Cu2+) (from copper salts or sources)  
+
+These precursors are coordinated to form the metal−organic frameworks Ni3(HHTP)2, Cu3(HHTP)2, Ni3(HITP)2, and Cu3(HITP)2, generating microcrystalline powders of these layered cMOFs [abstract; results; discussion].",Not found in provided evidence.,"DOI: 10.1021/jacs.5c05275  
+Article Title: Electronic Textiles Based on Conductive Metal−Organic Frameworks as Scavengers and Sensors of Toxic Oxyanions from Water  
+Authors: Patrick Damacet, Priyanshu Chandra, Emma K. Ambrogi, Hyuk-Jun Noh, Ericka L. Asmus, Elissa O. Shehayeb, Giovanni Barcaro, Susanna Monti, Katherine A. Mirica  
+Journal Name: Journal of the American Chemical Society (J. Am. Chem. Soc.)  
+Year of Publication: Not explicitly stated in the provided evidence (article received March 27, 2025, revised July 8, 2025, and accepted July 9, 2025, suggesting a 2025 publication)  
+Publisher: American Chemical Society (ACS)  
+
+Notes:  
+- The article title and authors are confirmed from the abstract and discussion sections.  
+- The year of publication is not explicitly stated but inferred to be around 2025 based on manuscript dates.  
+- The journal and publisher are consistently identified as Journal of the American Chemical Society and ACS, respectively.",Cu3(HHTP)2; Ni3(HHTP)2; Cu3(HITP)2; Ni3(HITP)2,1.0,"Missing:  | Comment: All ground truth items Cu3(HHTP)2, Ni3(HHTP)2, Cu3(HITP)2, and Ni3(HITP)2 were found in the system outputs, specifically in Q1 and Q2. No items were missed."
+Advanced Materials - 2025 - Liu - FeNb2O6 as a High‐Performance Anode for Sodium‐Ion Batteries Enabled by Structural.pdf,"The MATERIAL ENTITIES (final product / target compound(s) / synthesized materials) reported in this paper are:
+
+- FeNb2O6 with a columbite structure (iron niobate) [abstract; introduction; results].
+- FeNb2O6@C, which is iron niobate coated with an amorphous carbon layer, having an orthorhombic columbite structure (Pbcn) [results].
+- T-Nb2O5@C, which is niobium pentoxide coated with an amorphous carbon layer, corresponding to the orthorhombic phase (Pbam) of niobium pentoxide [results].","The precursors (raw materials / metal salts / oxides / powders) that contribute elements to the final product include:
+
+- Niobates with columbite structure, MNb2O6, where M = Mn, Co, Ni, Fe, Cu, Zn, Cd, Ca, Mg, etc.
+- NiNb2O6
+- CdNb2O6
+- FeNb2O6
+- Transition-metal oxides, such as titanium- and niobium-based materials
+- Anatase TiO2
+- Li4Ti5O12
+- Nb2O5/carbon composite
+- TiNb2O7
+- Iron niobate with columbite structure
+
+These precursors contribute the metal elements Ni, Nb, Fe, Cd, Mn, Co, Zn, Cu, Ca, Mg, Ti, and oxygen from their respective oxides or niobates [cca37c5794138e04:introduction:1,2,3].",Not found in provided evidence.,"DOI: 10.1002/adma.202504100  
+Article title: FeNb2O6 as a High-Performance Anode for Sodium-Ion Batteries Enabled by Structural Amorphization Coupled with NbO6 Local Ordering  
+Authors: Yanchen Liu, Ana Guilherme Buzanich, Paola Alippi, Luciano A. Montoro, Kug-Seung Lee, Taeyeol Jeon, Kilian Weißer, Martin A. Karlsen, Patrícia A. Russo, Nicola Pinna  
+Journal name: Advanced Materials  
+Year of publication: 2025  
+Publisher: Wiley-VCH GmbH (Wiley-VCH)  
+
+Notes:  
+- The article title and full author list are explicitly provided only in the abstract and introduction sections.  
+- The results and discussion sections confirm the DOI, journal name, year, and publisher but do not explicitly state the article title or full author list.  
+- Yang Bai is mentioned as a downloader affiliated with University of Toronto in results and discussion sections but is not listed as an author.","FeNb2O6@C; using a hydrothermal method; followed by annealing in an argon atmosphere to form the
+crystalline phase. Subsequently; the metal oxide was uniformly coated with a olydopamine shell via polymerization at room temperature and then calcined under argon to yield FeNb2O6 coated with an amorphous carbon layer.; niobium pentoxide
+coated with a carbon shell (T-Nb2O5@C); synthesized using the same procedure",0.4,"Missing: using a hydrothermal method; followed by annealing in an argon atmosphere to form the
+crystalline phase. Subsequently; the metal oxide was uniformly coated with a olydopamine shell via polymerization at room temperature and then calcined under argon to yield FeNb2O6 coated with an amorphous carbon layer.; synthesized using the same procedure | Comment: The system correctly identified key material entities such as FeNb2O6@C and T-Nb2O5@C, but missed specific procedural descriptions and synthesis details like 'using a hydrothermal method', annealing steps, polymerization with polydopamine, and the phrase 'synthesized using the same procedure'. These procedural and descriptive phrases were not found in the outputs, likely because the system focused on material names and precursor lists rather than detailed synthesis methods or procedural sentences."
