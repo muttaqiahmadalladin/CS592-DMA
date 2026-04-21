@@ -1,0 +1,31 @@
+{
+  "experiment_name": "naive_chroma_default",
+  "description": "Naive token chunking with Chroma's DefaultEmbeddingFunction retrieval.",
+  "chunking_mode": "naive",
+  "embedding_backend": "chroma_default",
+  "agentic_dynamic_k": false,
+  "openai_embed_model": "text-embedding-3-small",
+  "openai_chat_model": "gpt-4.1-mini",
+  "papers_evaluated": 10,
+  "pooled_tp": 67,
+  "pooled_fp": 83,
+  "pooled_fn": 147,
+  "pooled_precision": 0.44666666666666666,
+  "pooled_recall": 0.3130841121495327,
+  "macro_precision": 0.33441886199757265,
+  "macro_recall": 0.2422167487684729,
+  "per_paper_csv": "/Users/muttaqialladin/Desktop/Purdue_Subjects/CS541/project/CS592-DMA/scripts/ablation_outputs/results/naive_chroma_default/naive_chroma_default_per_paper.csv",
+  "generated_at": "2026-04-21T16:42:28.234302+00:00",
+  "config": {
+    "name": "naive_chroma_default",
+    "description": "Naive token chunking with Chroma's DefaultEmbeddingFunction retrieval.",
+    "chunking_mode": "naive",
+    "embedding_backend": "chroma_default",
+    "agentic_dynamic_k": false,
+    "fixed_top_k": 6,
+    "max_retries": 1,
+    "max_top_k": 30,
+    "chunk_tokens": 700,
+    "overlap_tokens": 100
+  }
+}

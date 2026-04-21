@@ -1,0 +1,7 @@
+experiment_name,chunking_mode,embedding_backend,agentic_dynamic_k,papers_evaluated,pooled_precision,pooled_recall,macro_precision,macro_recall,description
+naive_openai,naive,openai,False,10,0.3247863247863248,0.17757009345794392,0.12752613240418118,0.10213054187192118,Naive token chunking with OpenAI text-embedding-3-small retrieval.
+naive_chroma_default,naive,chroma_default,False,10,0.44666666666666666,0.3130841121495327,0.33441886199757265,0.2422167487684729,Naive token chunking with Chroma's DefaultEmbeddingFunction retrieval.
+section_openai,section,openai,False,10,0.2931726907630522,0.3411214953271028,0.25462961660625477,0.40101806239737275,Section-aware chunking with OpenAI text-embedding-3-small retrieval.
+section_chroma_default,section,chroma_default,False,10,0.3649122807017544,0.48598130841121495,0.3476517517570149,0.5569622331691297,Section-aware chunking with Chroma's DefaultEmbeddingFunction retrieval.
+section_agentic_openai,section,openai,True,10,0.36619718309859156,0.3644859813084112,0.33855426199354094,0.38542282430213465,Section-aware chunking with OpenAI text-embedding-3-small retrieval and agentic dynamic-k retries.
+section_agentic_chroma_default,section,chroma_default,True,10,0.3931297709923664,0.48130841121495327,0.3495832868003335,0.4841050903119869,Section-aware chunking with Chroma's DefaultEmbeddingFunction retrieval and agentic dynamic-k retries.

@@ -1,0 +1,11 @@
+{
+  "source_persist_dir": "./chroma_papers",
+  "source_collection_name": "papers_rag",
+  "target_persist_dir": "./chroma_papers_rcac",
+  "target_collection_name": "papers_rag_rcac",
+  "embed_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "normalized_embeddings": true,
+  "reindexed_at": "2026-04-06T16:47:57.574537+00:00",
+  "rows_written": 381,
+  "reindex_batch_size": 128
+}

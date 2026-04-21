@@ -1,0 +1,31 @@
+{
+  "experiment_name": "section_agentic_openai",
+  "description": "Section-aware chunking with OpenAI text-embedding-3-small retrieval and agentic dynamic-k retries.",
+  "chunking_mode": "section",
+  "embedding_backend": "openai",
+  "agentic_dynamic_k": true,
+  "openai_embed_model": "text-embedding-3-small",
+  "openai_chat_model": "gpt-4.1-mini",
+  "papers_evaluated": 10,
+  "pooled_tp": 78,
+  "pooled_fp": 135,
+  "pooled_fn": 136,
+  "pooled_precision": 0.36619718309859156,
+  "pooled_recall": 0.3644859813084112,
+  "macro_precision": 0.33855426199354094,
+  "macro_recall": 0.38542282430213465,
+  "per_paper_csv": "/Users/muttaqialladin/Desktop/Purdue_Subjects/CS541/project/CS592-DMA/scripts/ablation_outputs/results/section_agentic_openai/section_agentic_openai_per_paper.csv",
+  "generated_at": "2026-04-21T17:24:34.962958+00:00",
+  "config": {
+    "name": "section_agentic_openai",
+    "description": "Section-aware chunking with OpenAI text-embedding-3-small retrieval and agentic dynamic-k retries.",
+    "chunking_mode": "section",
+    "embedding_backend": "openai",
+    "agentic_dynamic_k": true,
+    "fixed_top_k": 6,
+    "max_retries": 1,
+    "max_top_k": 30,
+    "chunk_tokens": 700,
+    "overlap_tokens": 100
+  }
+}
